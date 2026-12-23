@@ -1,0 +1,1630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | Home</title>
+
+<style>
+:root {
+    --red: #ff2035;
+    --bg: #080808;
+    --card: #171717;
+    --border: #303030;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    padding-bottom: 100px;
+}
+
+button, input, a {
+    font: inherit;
+}
+
+button {
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #101010;
+    border-bottom: 1px solid var(--red);
+    box-shadow: 0 4px 20px #0008;
+}
+
+.header-inner {
+    max-width: 1000px;
+    margin: auto;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.login {
+    background: linear-gradient(135deg,#a50010,#ff2035);
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 15px;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #191919;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 15px;
+}
+
+.ticker {
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 16s linear infinite;
+}
+
+@keyframes ticker {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* BANNER SLIDER */
+
+.slider {
+    width: 100%;
+    aspect-ratio: 8 / 3;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid #ff203550;
+    background: #240008;
+}
+
+.slides {
+    display: flex;
+    height: 100%;
+    transition: transform .6s ease;
+}
+
+.slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,#180000,#c00020);
+    display: grid;
+    place-items: center;
+}
+
+.slide img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-text {
+    text-align: center;
+    padding: 10px;
+}
+
+.banner-text h2 {
+    font-size: clamp(18px,5vw,40px);
+    font-style: italic;
+}
+
+.banner-text p {
+    margin-top: 10px;
+    color: #ddd;
+    font-size: 13px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #555;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.dot.active {
+    width: 25px;
+    background: var(--red);
+}
+
+/* WALLET */
+
+.wallet {
+    background: linear-gradient(135deg,#310910,#151515);
+    border: 1px solid #ff203540;
+    border-radius: 17px;
+    padding: 20px;
+    margin: 10px 0 20px;
+}
+
+.wallet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wallet p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.balance {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.refresh {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #333;
+    font-size: 23px;
+}
+
+.wallet-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.wallet-actions button {
+    flex: 1;
+    padding: 14px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.primary {
+    background: linear-gradient(135deg,#a50010,#ff2035);
+}
+
+.secondary {
+    background: #303030;
+}
+
+/* FEATURE CARDS */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.feature {
+    min-height: 120px;
+    padding: 18px 12px;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    border: 1px solid #ffffff25;
+}
+
+.feature h3 {
+    font-size: 18px;
+}
+
+.feature p {
+    font-size: 12px;
+    margin-top: 8px;
+    color: #ddd;
+}
+
+.feature span {
+    display: block;
+    font-size: 38px;
+    margin-top: 12px;
+}
+
+.challenge {
+    background: linear-gradient(135deg,#3c0000,#e50914);
+}
+
+.achievement {
+    background: linear-gradient(135deg,#260046,#8b25c9);
+}
+
+/* CATEGORY MENU */
+
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 0;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.category {
+    flex: 1 0 85px;
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 15px 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.category span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.category.active {
+    background: linear-gradient(135deg,#a50010,#ff2035);
+    border-color: #ff2035;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin: 20px 0;
+}
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.search-box:focus-within {
+    border-color: var(--red);
+}
+
+/* GAME SECTION */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    border-left: 4px solid var(--red);
+    padding-left: 10px;
+}
+
+.game-count {
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* GAME CONTAINERS */
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 13px;
+}
+
+.game-card {
+    position: relative;
+    min-height: 175px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #ffffff25;
+    padding: 20px 8px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: transform .2s, filter .2s;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.15);
+}
+
+.game-card:active {
+    transform: scale(.97);
+}
+
+.game-card::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #ffffff12;
+    top: -45px;
+    right: -35px;
+}
+
+.game-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 5px 8px #0006);
+}
+
+.game-name {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.game-label {
+    font-size: 10px;
+    color: #ffffffcc;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #0004;
+}
+
+.red {
+    background: linear-gradient(145deg,#290000,#e50924);
+}
+
+.blue {
+    background: linear-gradient(145deg,#07183d,#087be8);
+}
+
+.purple {
+    background: linear-gradient(145deg,#250047,#a331e9);
+}
+
+.green {
+    background: linear-gradient(145deg,#003627,#00aa70);
+}
+
+.orange {
+    background: linear-gradient(145deg,#652000,#ff8b20);
+}
+
+.pink {
+    background: linear-gradient(145deg,#590c36,#ec479c);
+}
+
+.gold {
+    background: linear-gradient(145deg,#4b3100,#c99320);
+}
+
+.cyan {
+    background: linear-gradient(145deg,#00343c,#00a9bb);
+}
+
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 15px;
+    color: #999;
+    background: #171717;
+    border-radius: 15px;
+}
+
+/* ACTIVITY */
+
+.section {
+    margin-top: 35px;
+}
+
+.activity-list {
+    background: #181818;
+    border: 1px solid #292929;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.activity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+}
+
+.activity-row:last-child {
+    border-bottom: none;
+}
+
+.activity-row strong {
+    color: #ff5260;
+}
+
+/* LEADERBOARD */
+
+.leaderboard {
+    background: #181818;
+    border-radius: 15px;
+    padding: 18px;
+}
+
+.podium {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.rank-card {
+    flex: 1;
+    background: #282828;
+    padding: 20px 5px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.rank-card.first {
+    background: linear-gradient(#bd001b,#350008);
+    padding: 35px 5px;
+}
+
+.rank-avatar {
+    font-size: 35px;
+}
+
+.rank-card h3 {
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.rank-card p {
+    font-size: 12px;
+    color: #ddd;
+}
+
+.rank-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+}
+
+.rank-row strong {
+    margin-left: auto;
+    color: #ff5260;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 35px;
+    padding: 30px 15px;
+    background: #141414;
+    border-radius: 15px;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+footer h2 {
+    color: var(--red);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 200;
+    background: #141414;
+    border-top: 1px solid #333;
+    box-shadow: 0 -5px 25px #0007;
+}
+
+.nav-inner {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    padding: 12px 5px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+    flex: 1;
+    background: transparent;
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.nav-item.active {
+    color: var(--red);
+}
+
+.nav-item .center-icon {
+    display: grid;
+    place-items: center;
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#ff7040,#e50914);
+    border: 3px solid #ff8050;
+    margin: -27px auto 5px;
+    color: white;
+}
+
+/* POPUP */
+
+dialog {
+    width: calc(100% - 36px);
+    max-width: 420px;
+    max-height: 85vh;
+    margin: auto;
+    padding: 0;
+    background: #181818;
+    color: white;
+    border: 1px solid var(--red);
+    border-radius: 20px;
+    overflow: auto;
+    box-shadow: 0 0 40px #ff203540;
+}
+
+dialog[open] {
+    animation: popupIn .35s ease;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+.popup-header {
+    position: relative;
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg,#80000c,#ff2035);
+}
+
+.popup-header h2 {
+    font-size: 23px;
+}
+
+.popup-header p {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.close-popup {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #0004;
+    font-size: 20px;
+}
+
+.popup-content {
+    padding: 18px;
+}
+
+.popup-card {
+    padding: 20px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.popup-card h2 {
+    color: #ff4050;
+    margin: 10px 0;
+}
+
+.popup-card p {
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.popup-footer {
+    padding: 0 18px 20px;
+}
+
+.popup-footer label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #bbb;
+    font-size: 13px;
+}
+
+.popup-footer input {
+    accent-color: red;
+}
+
+.popup-footer button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#a50010,#ff2035);
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* TOAST MESSAGE */
+
+.toast {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #292929;
+    border: 1px solid var(--red);
+    color: white;
+    border-radius: 12px;
+    padding: 14px 20px;
+    z-index: 500;
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+    font-size: 13px;
+}
+
+.toast[hidden] {
+    display: none;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:650px) {
+    .game-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .game-card {
+        min-height: 145px;
+    }
+
+    .game-icon {
+        font-size: 38px;
+    }
+
+    .game-name {
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+}
+
+@media(max-width:350px) {
+    .game-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .feature h3 {
+        font-size: 14px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .ticker span {
+        padding-left: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="header-inner">
+        <div class="logo">TREADE<span>11</span></div>
+        <a href="login.html" class="login">LOGIN</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- ANNOUNCEMENT -->
+
+    <div class="announcement">
+        📢
+        <div class="ticker">
+            <span>
+                Welcome to TREADE11!
+                Explore 125 arcade and sports game cards.
+                Win Orignal Cash
+            </span>
+        </div>
+    </div>
+
+    <!-- BANNER SLIDER -->
+
+    <div class="slider">
+        <div class="slides" id="slides"></div>
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+    <!-- WALLET -->
+
+    <section class="wallet" id="wallet">
+
+        <div class="wallet-top">
+            <div>
+                <p> You Get Bonus </p>
+                <div class="balance" id="balance">
+                    28.12₹
+                </div>
+            </div>
+        <div class="wallet-actions">
+
+            <button class="primary"
+                    onclick="resetBalance()">
+                WITHDRAWL
+            </button>
+
+            <button class="secondary"
+                    onclick="goTo('activity')">
+                DEPOSITE
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURE CARDS -->
+
+    <div class="features">
+
+        <button class="feature challenge"
+                onclick="selectCategory('arcade')">
+            <h3>Daily Challenges</h3>
+            <p>Explore arcade challenges</p>
+            <span>🎯</span>
+        </button>
+
+        <button class="feature achievement"
+                onclick="goTo('leaderboard')">
+            <h3>Achievements</h3>
+            <p>Explore rankings</p>
+            <span>🏆</span>
+        </button>
+
+    </div>
+
+    <!-- CATEGORIES -->
+
+    <nav class="categories" id="categories">
+
+        <button class="category active"
+                data-category="lobby">
+            <span>🏠</span>Lobby
+        </button>
+
+        <button class="category"
+                data-category="arcade">
+            <span>🎮</span>Arcade
+        </button>
+
+        <button class="category"
+                data-category="mini">
+            <span>🕹️</span>Mini Games
+        </button>
+
+        <button class="category"
+                data-category="racing">
+            <span>🏎️</span>Racing
+        </button>
+
+        <button class="category"
+                data-category="sports">
+            <span>⚽</span>Sports
+        </button>
+
+    </nav>
+
+    <!-- SEARCH BAR -->
+
+    <div class="search-box">
+        🔍
+        <input type="search"
+               id="searchInput"
+               aria-label="Search games"
+               placeholder="Search your favourite game...">
+    </div>
+
+    <!-- GAME CONTAINERS -->
+
+    <section id="games">
+
+        <div class="section-heading">
+            <h2 id="categoryTitle">Game Lobby</h2>
+            <span class="game-count" id="gameCount">
+                65 Games
+            </span>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+
+    </section>
+
+    <!-- ACTIVITY -->
+
+    <section class="section" id="activity">
+
+        <div class="section-heading">
+            <h2>Recent Activity</h2>
+        </div>
+
+        <div class="activity-list" id="activityList">
+
+            <div class="activity-row">
+                <span>Initial practice points</span>
+                <strong>28.12₹ Points</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LEADERBOARD -->
+
+    <section class="section" id="leaderboard">
+
+        <div class="section-heading">
+            <h2>Sample Leaderboard</h2>
+        </div>
+
+        <div class="leaderboard">
+
+            <p style="font-size:12px;color:#999">
+                Illustrative scores only.
+            </p>
+
+            <div class="podium">
+
+                <div class="rank-card">
+                    <div class="rank-avatar">🥈</div>
+                    <h3>Player 02</h3>
+                    <p>850 Points</p>
+                </div>
+
+                <div class="rank-card first">
+                    <div class="rank-avatar">👑</div>
+                    <h3>Player 01</h3>
+                    <p>980 Points</p>
+                </div>
+
+                <div class="rank-card">
+                    <div class="rank-avatar">🥉</div>
+                    <h3>Player 03</h3>
+                    <p>720 Points</p>
+                </div>
+
+            </div>
+
+            <div id="rankingList"></div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h2>TREADE11</h2>
+        <p>Arcade and sports Play and Win Cash.</p>
+        <p>125 game cards across five categories.</p>
+        <p>© 2026 TREADE11</p>
+    </footer>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <div class="nav-inner">
+
+        <button class="nav-item active"
+                onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            <span>🏠</span>Home
+        </button>
+
+        <button class="nav-item"
+                onclick="goTo('activity')">
+            <span>📋</span>Activity
+        </button>
+
+        <button class="nav-item"
+                onclick="goTo('games')">
+            <span class="center-icon">🎮</span>Games
+        </button>
+
+        <button class="nav-item"
+                onclick="goTo('wallet')">
+            <span>💳</span>Wallet
+        </button>
+
+        <a href="Profile.html" class="nav-item">
+            <span>👤</span>Account
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- AUTOMATIC POPUP -->
+
+<dialog id="welcomePopup"
+        aria-labelledby="popupTitle">
+
+    <div class="popup-header">
+
+        <button class="close-popup"
+                aria-label="Close popup"
+                onclick="closePopup()">×</button>
+
+        <h2 id="popupTitle">Welcome to TREADE11</h2>
+        <p>Explore our game collection</p>
+
+    </div>
+
+    <div class="popup-content">
+
+        <div class="popup-card">
+            <h3>🎮 Game Collection</h3>
+            <h2>125 Game Cards</h2>
+            <p>Explore Lobby, Arcade, Mini Games,
+               Racing and Sports categories.</p>
+        </div>
+
+        <div class="popup-card">
+            <h3>💎 Practice Wallet</h3>
+            <h2>28.12₹ Points</h2>
+            <p>Virtual points for interface testing.</p>
+        </div>
+
+    </div>
+
+    <div class="popup-footer">
+
+        <label>
+            <input type="checkbox" id="noReminder">
+            No more reminders today
+        </label>
+
+        <button onclick="closePopup()">
+            EXPLORE GAMES
+        </button>
+
+    </div>
+
+</dialog>
+
+<div class="toast" id="toast"
+     role="status" hidden></div>
+
+<script>
+
+/* ==================================
+   125 GAME CONTAINERS DATABASE
+================================== */
+
+const games = {
+
+    // LOBBY - 65 GAMES
+
+    lobby: [
+        ["Sky Adventure","✈️"],
+        ["Space Racer","🚀"],
+        ["Dragon Quest","🐉"],
+        ["Moto Master","🏍️"],
+        ["Color Match","🎨"],
+        ["Jungle Run","🌴"],
+        ["Treasure Hunt","💎"],
+        ["Galaxy Attack","🌌"],
+        ["Ocean Explorer","🌊"],
+        ["Fruit Ninja","🍉"],
+        ["Monster Dash","👾"],
+        ["Fire Hero","🔥"],
+        ["Ice Kingdom","❄️"],
+        ["Golden Temple","🏛️"],
+        ["Magic World","🔮"],
+        ["Robot Battle","🤖"],
+        ["Ninja Warrior","🥷"],
+        ["Super Jump","⚡"],
+        ["Ball Puzzle","🔵"],
+        ["Tower Builder","🏗️"],
+        ["Space Mission","🛰️"],
+        ["Desert Adventure","🏜️"],
+        ["Pirate Island","🏴‍☠️"],
+        ["Castle Defense","🏰"],
+        ["Alien Escape","👽"],
+        ["Diamond Quest","💠"],
+    
+    ],
+
+    // ARCADE - 15 GAMES
+
+    arcade: [
+        ["Color Challenge","🔴"],
+        ["Reaction Test","⚡"],
+        ["Brick Breaker","🧱"],
+        ["Snake Classic","🐍"],
+        ["Space Invaders","👾"],
+        ["Bubble Shooter","🫧"],
+        ["Fruit Slice","🍎"],
+        ["Pixel Runner","🏃"],
+        ["Memory Test","🧠"],
+        ["Number Puzzle","🔢"],
+        ["Jump Master","🦘"],
+        ["Robot Escape","🤖"],
+        ["Ball Bounce","🏐"],
+        ["Maze Runner","🌀"],
+        ["Tower Stack","🏗️"]
+    ],
+
+    // MINI GAMES - 20 GAMES
+
+    mini: [
+        ["Tic Tac Toe","❌"],
+        ["Sudoku","🔢"],
+        ["Chess","♟️"],
+        ["Word Puzzle","🔤"],
+        ["Connect Four","🔴"],
+        ["2048 Puzzle","🧩"],
+        ["Math Challenge","➕"],
+        ["Quiz Master","❓"],
+        ["Spot Difference","🔍"],
+        ["Jigsaw Puzzle","🧩"],
+        ["Animal Match","🐱"],
+        ["Emoji Match","😀"],
+        ["Shape Sort","🔷"],
+        ["Color Sort","🎨"],
+        ["Water Sort","💧"],
+        ["Dot Connect","🔵"],
+        ["Word Search","🔠"],
+        ["Typing Master","⌨️"],
+        ["Brain Trainer","🧠"],
+        ["Pattern Match","🔶"]
+    ],
+
+    // RACING - 5 GAMES
+
+    racing: [
+        ["Speed Racing","🏎️"],
+        ["Moto Racing","🏍️"],
+        ["Off Road Racing","🚙"],
+        ["Drift Master","🚗"],
+        ["Monster Truck","🚚"]
+    ],
+
+    // SPORTS - 20 GAMES
+
+    sports: [
+        ["Football","⚽"],
+        ["Cricket","🏏"],
+        ["Basketball","🏀"],
+        ["Tennis","🎾"],
+        ["Badminton","🏸"],
+        ["Volleyball","🏐"],
+        ["Hockey","🏑"],
+        ["Table Tennis","🏓"],
+        ["Golf","⛳"],
+        ["Boxing","🥊"],
+        ["Swimming","🏊"],
+        ["Cycling","🚴"],
+        ["Archery","🏹"],
+        ["Bowling","🎳"],
+        ["Baseball","⚾"],
+        ["Rugby","🏉"],
+        ["Skateboarding","🛹"],
+        ["Skiing","⛷️"],
+        ["Surfing","🏄"],
+        ["Athletics","🏃"]
+    ]
+
+};
+
+/* CATEGORY SETTINGS */
+
+const categoryNames = {
+    lobby: "Game Lobby",
+    arcade: "Arcade Games",
+    mini: "Mini Games",
+    racing: "Racing Games",
+    sports: "Sports Games"
+};
+
+const colors = [
+    "red",
+    "blue",
+    "purple",
+    "green",
+    "orange",
+    "pink",
+    "gold",
+    "cyan"
+];
+
+let currentCategory = "lobby";
+
+/* GENERATE GAME CARDS */
+
+function renderGames() {
+
+    const grid = document.getElementById("gameGrid");
+
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const selectedGames = games[currentCategory].filter(
+        game => game[0].toLowerCase().includes(search)
+    );
+
+    grid.replaceChildren();
+
+    document.getElementById("categoryTitle")
+        .textContent = categoryNames[currentCategory];
+
+    document.getElementById("gameCount")
+        .textContent = selectedGames.length + " Games";
+
+    if(selectedGames.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No games found.";
+        grid.appendChild(empty);
+
+        return;
+    }
+
+    selectedGames.forEach((game,index) => {
+
+        const card = document.createElement("button");
+
+        card.className =
+            "game-card " + colors[index % colors.length];
+
+        const icon = document.createElement("span");
+        icon.className = "game-icon";
+        icon.textContent = game[1];
+
+        const name = document.createElement("span");
+        name.className = "game-name";
+        name.textContent = game[0];
+
+        const label = document.createElement("span");
+        label.className = "game-label";
+        label.textContent = "PREVIEW";
+
+        card.append(icon,name,label);
+
+        card.addEventListener("click",() => {
+            openGame(game[0]);
+        });
+
+        grid.appendChild(card);
+
+    });
+}
+
+/* CATEGORY SWITCHING */
+
+function selectCategory(category) {
+
+    if(!Object.hasOwn(games,category)) return;
+
+    currentCategory = category;
+
+    document.getElementById("searchInput").value = "";
+
+    document.querySelectorAll(".category")
+        .forEach(button => {
+
+            const active =
+                button.dataset.category === category;
+
+            button.classList.toggle("active",active);
+            button.setAttribute("aria-pressed",active);
+
+        });
+
+    renderGames();
+}
+
+document.querySelectorAll(".category")
+    .forEach(button => {
+
+        button.addEventListener("click",() => {
+            selectCategory(button.dataset.category);
+        });
+
+    });
+
+document.getElementById("searchInput")
+    .addEventListener("input",renderGames);
+
+selectCategory("lobby");
+
+/* GAME PREVIEW */
+
+function openGame(name) {
+    showToast(name + " — Game preview. Coming soon!");
+}
+
+/* ==================================
+   AUTOMATIC BANNER SLIDER
+================================== */
+
+const banners = [
+    "WELCOME TO TREADE11",
+    "EXPLORE POPULAR GAMES",
+    "PRACTICE WALLET",
+    "ARCADE CHALLENGES",
+    "LATEST UPDATES"
+];
+
+const slides = document.getElementById("slides");
+const dots = document.getElementById("dots");
+
+let currentSlide = 0;
+let sliderTimer;
+
+banners.forEach((title,index) => {
+
+    const slide = document.createElement("div");
+    slide.className = "slide";
+
+    const text = document.createElement("div");
+    text.className = "banner-text";
+
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+
+    const description = document.createElement("p");
+    description.textContent = "TREADE11 • Entertainment";
+
+    text.append(heading,description);
+
+    const image = document.createElement("img");
+
+    image.alt = title;
+
+    image.addEventListener("error",() => {
+        image.remove();
+    });
+
+    image.src = `images/banner${index + 1}.png`;
+
+    slide.append(text,image);
+    slides.appendChild(slide);
+
+    const dot = document.createElement("button");
+    dot.className = "dot";
+
+    dot.setAttribute(
+        "aria-label","Banner " + (index + 1)
+    );
+
+    dot.onclick = () => {
+        showSlide(index);
+        startSlider();
+    };
+
+    dots.appendChild(dot);
+
+});
+
+function showSlide(index) {
+
+    currentSlide =
+        (index + banners.length) % banners.length;
+
+    slides.style.transform =
+        `translateX(-${currentSlide * 100}%)`;
+
+    document.querySelectorAll(".dot")
+        .forEach((dot,index) => {
+
+            dot.classList.toggle(
+                "active",index === currentSlide
+            );
+
+        });
+}
+
+function startSlider() {
+
+    clearInterval(sliderTimer);
+
+    if(window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    sliderTimer = setInterval(() => {
+        showSlide(currentSlide + 1);
+    },4000);
+}
+
+showSlide(0);
+startSlider();
+
+/* BANNER SWIPE */
+
+let touchStart = 0;
+
+slides.addEventListener("touchstart",event => {
+
+    touchStart = event.changedTouches[0].clientX;
+
+},{passive:true});
+
+slides.addEventListener("touchend",event => {
+
+    const distance =
+        touchStart - event.changedTouches[0].clientX;
+
+    if(Math.abs(distance) > 40) {
+
+        showSlide(
+            currentSlide + (distance > 0 ? 1 : -1)
+        );
+
+        startSlider();
+    }
+
+},{passive:true});
+
+/* ==================================
+   VIRTUAL WALLET
+================================== */
+
+function resetBalance() {
+
+    document.getElementById("balance")
+        .textContent = "28.12₹ Points";
+
+    const row = document.createElement("div");
+    row.className = "activity-row";
+
+    const description = document.createElement("span");
+    description.textContent = "Practice points reset";
+
+    const points = document.createElement("strong");
+    points.textContent = "28.12₹ Points";
+
+    row.append(description,points);
+
+    const list = document.getElementById("activityList");
+
+    list.prepend(row);
+
+    while(list.children.length > 10) {
+        list.lastElementChild.remove();
+    }
+
+    showToast("Practice points reset successfully!");
+}
+
+/* NAVIGATION */
+
+function goTo(id) {
+
+    const section = document.getElementById(id);
+
+    if(section) {
+        section.scrollIntoView({behavior:"smooth"});
+    }
+}
+
+/* TOAST MESSAGE */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    clearTimeout(toastTimer);
+
+    toast.textContent = message;
+    toast.hidden = false;
+
+    toastTimer = setTimeout(() => {
+        toast.hidden = true;
+    },2500);
+}
+
+/* SAMPLE LEADERBOARD */
+
+const scores = [
+    650,590,480,420,350,290,200
+];
+
+scores.forEach((score,index) => {
+
+    const row = document.createElement("div");
+    row.className = "rank-row";
+
+    const rank = document.createElement("span");
+    rank.textContent = index + 4;
+
+    const name = document.createElement("span");
+    name.textContent = "👤 Player " + (index + 4);
+
+    const points = document.createElement("strong");
+    points.textContent = score + " Points";
+
+    row.append(rank,name,points);
+
+    document.getElementById("rankingList")
+        .appendChild(row);
+
+});
+
+/* ==================================
+   AUTOMATIC WELCOME POPUP
+================================== */
+
+const popup = document.getElementById("welcomePopup");
+
+const today = new Date().toDateString();
+
+function showPopup() {
+
+    if(!popup.open) {
+        popup.showModal();
+        document.body.style.overflow = "hidden";
+    }
+}
+
+function closePopup() {
+
+    if(document.getElementById("noReminder").checked) {
+
+        try {
+            localStorage.setItem("treade11V4Popup",today);
+        } catch(error) {}
+    }
+
+    if(popup.open) {
+        popup.close();
+    }
+}
+
+popup.addEventListener("close",() => {
+    document.body.style.overflow = "";
+});
+
+popup.addEventListener("cancel",event => {
+    event.preventDefault();
+    closePopup();
+});
+
+let hidePopupToday = false;
+
+try {
+
+    hidePopupToday =
+        localStorage.getItem("treade11V4Popup") === today;
+
+} catch(error) {}
+
+if(!hidePopupToday) {
+    setTimeout(showPopup,800);
+}
+
+</script>
+
+</body>
+</html>
