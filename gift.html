@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | Gifts</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #090909;
+    color: white;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    height: 280px;
+    background: linear-gradient(120deg,#85000d,#ff4055);
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    font-size: 35px;
+}
+
+.welcome {
+    position: relative;
+    z-index: 2;
+    margin-top: 55px;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    font-size: 20px;
+}
+
+.gift-icon {
+    position: absolute;
+    right: 15px;
+    bottom: 20px;
+    font-size: 130px;
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 10px 20px #0004);
+}
+
+/* GIFT CODE CARD */
+
+.gift-card {
+    position: relative;
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 20px;
+    margin: -30px 15px 20px;
+    padding: 25px 18px;
+    z-index: 3;
+}
+
+.gift-card h2 {
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.gift-input {
+    width: 100%;
+    padding: 18px;
+    background: #252525;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    outline: none;
+    color: white;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.gift-input:focus {
+    border-color: #ff2035;
+    box-shadow: 0 0 15px #ff203520;
+}
+
+.receive-btn {
+    width: 100%;
+    border: none;
+    background: linear-gradient(90deg,#b90018,#ff4055);
+    color: white;
+    border-radius: 30px;
+    padding: 16px;
+    font-size: 20px;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.receive-btn:active {
+    transform: scale(.98);
+}
+
+.message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* HISTORY */
+
+.history-card {
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 20px;
+    margin: 20px 15px;
+    padding: 22px 18px;
+    min-height: 340px;
+}
+
+.history-card h2 {
+    font-size: 22px;
+}
+
+.empty {
+    text-align: center;
+    padding: 65px 10px;
+    color: #777;
+}
+
+.empty-icon {
+    font-size: 100px;
+    opacity: .3;
+    margin-bottom: 25px;
+}
+
+.history-item {
+    background: #252525;
+    border: 1px solid #333;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.history-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.success {
+    color: #35dc92;
+    font-size: 13px;
+}
+
+.history-item p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.reward {
+    color: #ffbf45;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+    color: #777;
+}
+
+@media(max-width:400px) {
+    .gift-icon {
+        font-size: 100px;
+        right: 5px;
+    }
+
+    .welcome p {
+        font-size: 16px;
+    }
+
+    .gift-card h2 {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <section class="header">
+
+        <a href="Profile.html" class="back">‹</a>
+
+        <div class="welcome">
+            <h1>Hi</h1>
+            <p>We have a gift for you</p>
+        </div>
+
+        <div class="gift-icon">🎁</div>
+
+    </section>
+
+    <!-- GIFT CODE -->
+
+    <section class="gift-card">
+
+        <h2>Please enter the gift code below</h2>
+
+        <input
+            type="text"
+            class="gift-input"
+            id="giftCode"
+            placeholder="Please enter gift code"
+            maxlength="30"
+            autocomplete="off"
+            aria-label="Gift code">
+
+        <button class="receive-btn"
+                onclick="receiveGift()">
+            Receive
+        </button>
+
+        <p class="message" id="message"
+           aria-live="polite"></p>
+
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="history-card">
+
+        <h2>📋 History</h2>
+
+        <div id="historyList">
+
+            <div class="empty">
+                <div class="empty-icon">📜</div>
+                <p>No data</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        TREADE11 © 2026<br>
+        Cosmetic Gifts • No monetary value
+    </footer>
+
+</main>
+
+<script>
+
+/* SAMPLE COSMETIC GIFT CODES */
+
+const giftCodes = {
+    "TREADE11": "Welcome Badge",
+    "WELCOME2026": "Premium Avatar",
+    "VIP2026": "Golden Profile Theme",
+    "SPECIAL11": "Exclusive Profile Badge"
+};
+
+/* LOAD HISTORY */
+
+let giftHistory = [];
+
+try {
+    const saved = JSON.parse(
+        localStorage.getItem("treade11GiftHistory")
+        || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+        giftHistory = saved;
+    }
+
+} catch(error) {
+    giftHistory = [];
+}
+
+/* RECEIVE GIFT */
+
+function receiveGift() {
+
+    const input = document.getElementById("giftCode");
+
+    const code = input.value.trim().toUpperCase();
+
+    if (!code) {
+        showMessage("Please enter a gift code.", false);
+        return;
+    }
+
+    if (!Object.hasOwn(giftCodes, code)) {
+        showMessage("Invalid gift code!", false);
+        return;
+    }
+
+    const alreadyUsed = giftHistory.some(
+        item => item.code === code
+    );
+
+    if (alreadyUsed) {
+        showMessage("Gift code already redeemed!", false);
+        return;
+    }
+
+    const gift = {
+        code: code,
+        reward: giftCodes[code],
+        date: new Date().toLocaleString()
+    };
+
+    giftHistory.unshift(gift);
+
+    try {
+        localStorage.setItem(
+            "treade11GiftHistory",
+            JSON.stringify(giftHistory)
+        );
+    } catch(error) {
+        showMessage(
+            "Gift preview added, but storage is unavailable.",
+            false
+        );
+        renderHistory();
+        return;
+    }
+
+    showMessage(
+        "Successfully received: " + gift.reward,
+        true
+    );
+
+    input.value = "";
+
+    renderHistory();
+}
+
+/* MESSAGE */
+
+function showMessage(text, success) {
+
+    const message = document.getElementById("message");
+
+    message.textContent = text;
+
+    message.style.color =
+        success ? "#35dc92" : "#ff4055";
+}
+
+/* RENDER HISTORY */
+
+function renderHistory() {
+
+    const list = document.getElementById("historyList");
+
+    list.replaceChildren();
+
+    if (giftHistory.length === 0) {
+
+        list.innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">📜</div>
+                <p>No data</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    giftHistory.forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "history-item";
+
+        const top = document.createElement("div");
+        top.className = "history-top";
+
+        const code = document.createElement("strong");
+        code.textContent = item.code;
+
+        const status = document.createElement("span");
+        status.className = "success";
+        status.textContent = "Received";
+
+        top.append(code, status);
+
+        const reward = document.createElement("div");
+        reward.className = "reward";
+        reward.textContent = "🎁 " + item.reward;
+
+        const date = document.createElement("p");
+        date.textContent = item.date;
+
+        card.append(top, reward, date);
+
+        list.appendChild(card);
+    });
+}
+
+/* ENTER KEY SUPPORT */
+
+document.getElementById("giftCode")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            receiveGift();
+        }
+    });
+
+renderHistory();
+
+</script>
+
+</body>
+</html>

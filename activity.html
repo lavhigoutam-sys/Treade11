@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | Activity</title>
+
+<style>
+
+:root {
+    --red: #ff2035;
+    --bg: #090909;
+    --card: #191919;
+    --muted: #999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    padding-bottom: 100px;
+}
+
+button, a {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg,#650008,#ff2035);
+    padding: 25px 15px 30px;
+    text-align: center;
+    border-radius: 0 0 25px 25px;
+    box-shadow: 0 5px 25px #ff000025;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffcbcb;
+}
+
+/* POINTS INFORMATION */
+
+.points-container {
+    display: flex;
+    max-width: 600px;
+    margin: 35px auto 25px;
+}
+
+.points-box {
+    flex: 1;
+    padding: 5px;
+}
+
+.points-box:first-child {
+    border-right: 1px solid #ffffff60;
+}
+
+.points-box p {
+    font-size: 15px;
+    color: #eee;
+}
+
+.points-box h2 {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.details-btn {
+    background: #fff;
+    color: #d50920;
+    border-radius: 30px;
+    padding: 15px 40px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 18px;
+}
+
+/* ACTIVITY ICONS */
+
+.activity-menu {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px 10px;
+    padding: 15px 0 25px;
+}
+
+.menu-item {
+    background: transparent;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    border: 1px solid #ffffff40;
+    box-shadow: inset 0 0 12px #ffffff30;
+    transition: .2s;
+}
+
+.menu-item:hover .menu-icon {
+    transform: translateY(-4px);
+}
+
+.menu-item p {
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.5;
+}
+
+.blue {
+    background: linear-gradient(135deg,#0066cc,#6ddcff);
+}
+
+.orange {
+    background: linear-gradient(135deg,#ff7200,#ffc13c);
+}
+
+.green {
+    background: linear-gradient(135deg,#008b68,#54eec0);
+}
+
+.purple {
+    background: linear-gradient(135deg,#570ca5,#ad76ff);
+}
+
+.red {
+    background: linear-gradient(135deg,#a50010,#ff6262);
+}
+
+.gold {
+    background: linear-gradient(135deg,#805000,#ffd15a);
+}
+
+/* FEATURE CARDS */
+
+.section-title {
+    font-size: 20px;
+    border-left: 4px solid var(--red);
+    padding-left: 10px;
+    margin: 25px 0 18px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.feature-card {
+    background: var(--card);
+    border: 1px solid #333;
+    border-radius: 14px;
+    overflow: hidden;
+    text-align: left;
+    transition: .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--red);
+}
+
+.feature-image {
+    position: relative;
+    min-height: 145px;
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+    overflow: hidden;
+}
+
+.feature-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.feature-info {
+    padding: 15px;
+}
+
+.feature-info h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.feature-info p {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.feature-info span {
+    display: inline-block;
+    color: #ff5262;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+/* ATTENDANCE */
+
+.attendance {
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.attendance h3 {
+    margin-bottom: 15px;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 6px;
+}
+
+.day {
+    background: #292929;
+    padding: 12px 3px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 11px;
+}
+
+.day span {
+    display: block;
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.day.completed {
+    background: #124b32;
+    color: #9af1b8;
+}
+
+.checkin-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background: linear-gradient(90deg,#a50010,#ff2035);
+    font-weight: bold;
+}
+
+.checkin-btn:disabled {
+    background: #333;
+    color: #aaa;
+    cursor: default;
+}
+
+/* HISTORY */
+
+.history {
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+}
+
+.history-row:last-child {
+    border-bottom: none;
+}
+
+.history-row strong {
+    color: #54db91;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #141414;
+    border-top: 1px solid #333;
+    z-index: 100;
+    box-shadow: 0 -5px 25px #0008;
+}
+
+.nav-inner {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    padding: 12px 5px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+    flex: 1;
+    text-align: center;
+    background: transparent;
+    color: #999;
+    font-size: 11px;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.nav-item.active {
+    color: var(--red);
+}
+
+.nav-item .center-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    margin: -30px auto 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#ff8130,#e50914);
+    border: 3px solid #ffb343;
+    color: white;
+}
+
+/* POPUP */
+
+dialog {
+    width: calc(100% - 40px);
+    max-width: 420px;
+    margin: auto;
+    background: #181818;
+    color: white;
+    border: 1px solid var(--red);
+    border-radius: 18px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+dialog h2 {
+    color: #ff4050;
+    margin-bottom: 18px;
+}
+
+dialog p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+.close-btn {
+    width: 100%;
+    margin-top: 25px;
+    background: var(--red);
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width:400px) {
+
+    .menu-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 27px;
+    }
+
+    .menu-item p {
+        font-size: 11px;
+    }
+
+    .feature-image {
+        min-height: 115px;
+        font-size: 60px;
+    }
+
+    .feature-info h3 {
+        font-size: 14px;
+    }
+
+    .points-box h2 {
+        font-size: 24px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">TREADE<span>11</span></div>
+
+    <div class="points-container">
+
+        <div class="points-box">
+            <p>Today's Points</p>
+            <h2 id="todayPoints">0</h2>
+        </div>
+
+        <div class="points-box">
+            <p>Total Points</p>
+            <h2 id="totalPoints">0</h2>
+        </div>
+
+    </div>
+
+    <button class="details-btn"
+            onclick="showDetails()">
+        Points Details
+    </button>
+
+</header>
+
+<main class="container">
+
+    <!-- ACTIVITY MENU -->
+
+    <div class="activity-menu">
+
+        <button class="menu-item"
+                onclick="openPopup('Friends','Explore the community section.')">
+            <div class="menu-icon blue">👥</div>
+            <p>Friends</p>
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Game Activity','Your arcade activity will appear here.')">
+            <div class="menu-icon orange">🎮</div>
+            <p>Game Activity</p>
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Achievements','Explore game achievements.')">
+            <div class="menu-icon green">🏆</div>
+            <p>Achievements</p>
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Gifts','This section displays virtual collectibles.')">
+            <div class="menu-icon purple">🎁</div>
+            <p>Gifts</p>
+        </button>
+
+        <button class="menu-item"
+                onclick="goTo('attendance')">
+            <div class="menu-icon red">📅</div>
+            <p>Attendance</p>
+        </button>
+
+        <button class="menu-item"
+                onclick="goTo('history')">
+            <div class="menu-icon gold">📋</div>
+            <p>Points History</p>
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Challenges','Explore upcoming arcade challenges.')">
+            <div class="menu-icon blue">🎯</div>
+            <p>Challenges</p>
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Information','TREADE11 entertainment interface.')">
+            <div class="menu-icon purple">ℹ️</div>
+            <p>Information</p>
+        </button>
+
+    </div>
+
+    <!-- FEATURE CARDS -->
+
+    <h2 class="section-title">Activities</h2>
+
+    <div class="feature-grid">
+
+        <button class="feature-card"
+                onclick="openPopup('Gifts','Explore virtual collectibles.')">
+
+            <div class="feature-image red">
+                🎁
+                <img src="images/gifts.png"
+                     alt=""
+                     onerror="this.remove()">
+            </div>
+
+            <div class="feature-info">
+                <h3>Gifts</h3>
+                <p>Explore virtual collectibles</p>
+                <span>View details ›</span>
+            </div>
+
+        </button>
+
+        <button class="feature-card"
+                onclick="goTo('attendance')">
+
+            <div class="feature-image orange">
+                📅
+                <img src="images/attendance.png"
+                     alt=""
+                     onerror="this.remove()">
+            </div>
+
+            <div class="feature-info">
+                <h3>Daily Attendance</h3>
+                <p>Track your daily activity</p>
+                <span>View details ›</span>
+            </div>
+
+        </button>
+
+        <button class="feature-card"
+                onclick="openPopup('Achievements','Your game achievements will appear here.')">
+
+            <div class="feature-image purple">
+                👑
+                <img src="images/achievements.png"
+                     alt=""
+                     onerror="this.remove()">
+            </div>
+
+            <div class="feature-info">
+                <h3>Achievements</h3>
+                <p>Explore your progress</p>
+                <span>View details ›</span>
+            </div>
+
+        </button>
+
+        <button class="feature-card"
+                onclick="openPopup('Daily Challenges','New arcade challenges coming soon.')">
+
+            <div class="feature-image green">
+                🎯
+                <img src="images/challenges.png"
+                     alt=""
+                     onerror="this.remove()">
+            </div>
+
+            <div class="feature-info">
+                <h3>Daily Challenges</h3>
+                <p>Explore arcade challenges</p>
+                <span>View details ›</span>
+            </div>
+
+        </button>
+
+    </div>
+
+    <!-- ATTENDANCE -->
+
+    <h2 class="section-title" id="attendance">
+        Daily Attendance
+    </h2>
+
+    <div class="attendance">
+
+        <h3>Weekly Check-in</h3>
+
+        <div class="days" id="days"></div>
+
+        <button class="checkin-btn"
+                id="checkinBtn"
+                onclick="checkIn()">
+            CHECK IN
+        </button>
+
+    </div>
+
+    <!-- POINTS HISTORY -->
+
+    <h2 class="section-title" id="history">
+        Points History
+    </h2>
+
+    <div class="history" id="historyList"></div>
+
+    <footer>
+        <h2 style="color:#ff2035">TREADE11</h2>
+        <p>Virtual points have no monetary value.</p>
+        <p>© 2026 TREADE11</p>
+    </footer>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <div class="nav-inner">
+
+        <a href="index.html" class="nav-item">
+            <span>🏠</span>
+            Home
+        </a>
+
+        <a href="activity.html" class="nav-item active">
+            <span>📋</span>
+            Activity
+        </a>
+
+        <a href="index.html#games" class="nav-item">
+            <span class="center-icon">🎮</span>
+            Games
+        </a>
+
+        <button class="nav-item"
+                onclick="goTo('attendance')">
+            <span>📅</span>
+            Attendance
+        </button>
+
+        <a href="Profile.html" class="nav-item">
+            <span>👤</span>
+            Account
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- DETAILS POPUP -->
+
+<dialog id="popup">
+
+    <h2 id="popupTitle">Activity</h2>
+
+    <p id="popupMessage"></p>
+
+    <button class="close-btn"
+            onclick="document.getElementById('popup').close()">
+        CLOSE
+    </button>
+
+</dialog>
+
+<script>
+
+/* LOCAL STORAGE */
+
+const storageKey = "treade11ActivityV1";
+
+let activityData = {
+    dates: [],
+    history: []
+};
+
+try {
+
+    const saved = JSON.parse(
+        localStorage.getItem(storageKey)
+    );
+
+    if(saved &&
+       Array.isArray(saved.dates) &&
+       Array.isArray(saved.history)) {
+
+        activityData = saved;
+    }
+
+} catch(error) {}
+
+/* DATE */
+
+function dateKey(date = new Date()) {
+
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2,"0") + "-" +
+        String(date.getDate()).padStart(2,"0");
+}
+
+/* SAVE DATA */
+
+function saveData() {
+
+    try {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(activityData)
+        );
+    } catch(error) {
+        console.warn("Storage unavailable");
+    }
+}
+
+/* UPDATE ACTIVITY */
+
+function updateActivity() {
+
+    const today = dateKey();
+
+    const checkedToday =
+        activityData.dates.includes(today);
+
+    const totalPoints =
+        activityData.dates.length * 10;
+
+    document.getElementById("todayPoints")
+        .textContent = checkedToday ? "10" : "0";
+
+    document.getElementById("totalPoints")
+        .textContent = totalPoints.toLocaleString();
+
+    const button =
+        document.getElementById("checkinBtn");
+
+    button.disabled = checkedToday;
+
+    button.textContent = checkedToday
+        ? "✓ CHECKED IN TODAY"
+        : "CHECK IN";
+
+    renderDays();
+    renderHistory();
+}
+
+/* WEEKLY ATTENDANCE */
+
+function renderDays() {
+
+    const container =
+        document.getElementById("days");
+
+    container.replaceChildren();
+
+    const names = [
+        "Mon","Tue","Wed","Thu",
+        "Fri","Sat","Sun"
+    ];
+
+    const monday = new Date();
+
+    monday.setDate(
+        monday.getDate() -
+        ((monday.getDay() + 6) % 7)
+    );
+
+    names.forEach((name,index) => {
+
+        const date = new Date(monday);
+
+        date.setDate(
+            monday.getDate() + index
+        );
+
+        const completed =
+            activityData.dates.includes(
+                dateKey(date)
+            );
+
+        const day = document.createElement("div");
+
+        day.className = completed
+            ? "day completed"
+            : "day";
+
+        const label = document.createElement("div");
+        label.textContent = name;
+
+        const icon = document.createElement("span");
+        icon.textContent = completed ? "✓" : "📅";
+
+        const status = document.createElement("div");
+        status.textContent = completed ? "Done" : "—";
+
+        day.append(label,icon,status);
+
+        container.appendChild(day);
+    });
+}
+
+/* CHECK IN */
+
+function checkIn() {
+
+    const today = dateKey();
+
+    if(activityData.dates.includes(today)) {
+
+        openPopup(
+            "Attendance",
+            "You have already checked in today."
+        );
+
+        return;
+    }
+
+    activityData.dates.push(today);
+
+    activityData.history.unshift({
+        title: "Daily attendance",
+        date: today,
+        points: 10
+    });
+
+    saveData();
+    updateActivity();
+
+    openPopup(
+        "Check-in Complete",
+        "Your daily attendance has been recorded. 10 virtual activity points added."
+    );
+}
+
+/* HISTORY */
+
+function renderHistory() {
+
+    const list =
+        document.getElementById("historyList");
+
+    list.replaceChildren();
+
+    if(activityData.history.length === 0) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "empty";
+        empty.textContent = "No activity recorded yet.";
+
+        list.appendChild(empty);
+
+        return;
+    }
+
+    activityData.history
+        .slice(0,20)
+        .forEach(item => {
+
+            const row = document.createElement("div");
+
+            row.className = "history-row";
+
+            const info = document.createElement("div");
+
+            const title = document.createElement("p");
+            title.textContent = item.title;
+
+            const date = document.createElement("small");
+
+            date.style.color = "#999";
+            date.textContent = item.date;
+
+            info.append(title,date);
+
+            const points = document.createElement("strong");
+
+            points.textContent = "+" + item.points + " Points";
+
+            row.append(info,points);
+
+            list.appendChild(row);
+
+        });
+}
+
+/* POPUP */
+
+function openPopup(title,message) {
+
+    document.getElementById("popupTitle")
+        .textContent = title;
+
+    document.getElementById("popupMessage")
+        .textContent = message;
+
+    const popup = document.getElementById("popup");
+
+    if(!popup.open) {
+        popup.showModal();
+    }
+}
+
+function showDetails() {
+
+    const total = activityData.dates.length * 10;
+
+    openPopup(
+        "Points Details",
+        "Total activity points: " + total +
+        ". These are virtual attendance points with no monetary value."
+    );
+}
+
+/* SCROLL */
+
+function goTo(id) {
+
+    const element = document.getElementById(id);
+
+    if(element) {
+        element.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+    }
+}
+
+updateActivity();
+
+</script>
+
+</body>
+</html>

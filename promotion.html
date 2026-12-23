@@ -1,0 +1,837 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | Promotion</title>
+
+<style>
+
+:root {
+    --red: #ff2035;
+    --bg: #090909;
+    --card: #191919;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    padding-bottom: 100px;
+}
+
+button, a {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+}
+
+/* HEADER */
+
+header {
+    background: #151515;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #ff2035;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h2 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.header-icon {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: transparent;
+    font-size: 23px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* TOP SECTION */
+
+.hero {
+    background: linear-gradient(135deg,#80000c,#ff2035);
+    padding: 30px 15px 90px;
+    text-align: center;
+    border-radius: 0 0 25px 25px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: white;
+    color: #e50914;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+.hero p {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #eee;
+}
+
+/* STATISTICS */
+
+.statistics {
+    margin: -65px 15px 20px;
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #333;
+}
+
+.stats-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: linear-gradient(90deg,#b90018,#ff2035);
+    text-align: center;
+}
+
+.stats-header div {
+    padding: 20px 8px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.stats-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.stats-column {
+    text-align: center;
+    padding: 15px 8px;
+}
+
+.stats-column:first-child {
+    border-right: 1px solid #333;
+}
+
+.stat {
+    padding: 12px 5px;
+}
+
+.stat h3 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.stat p {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.5;
+}
+
+.green {
+    color: #24d991;
+}
+
+.orange {
+    color: #ffb14a;
+}
+
+.red {
+    color: #ff4055;
+}
+
+/* INVITATION */
+
+.invitation {
+    padding: 10px 15px;
+}
+
+.invite-btn {
+    width: 100%;
+    background: linear-gradient(90deg,#b90018,#ff4055);
+    padding: 17px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 20px #ff203530;
+}
+
+/* MENU */
+
+.menu {
+    margin: 20px 15px;
+    background: var(--card);
+    border: 1px solid #303030;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 14px;
+    background: transparent;
+    border-bottom: 1px solid #303030;
+    text-align: left;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background: #252525;
+}
+
+.menu-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: linear-gradient(135deg,#80000c,#ff4055);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.menu-text {
+    flex: 1;
+    font-size: 14px;
+}
+
+.menu-value {
+    font-size: 12px;
+    color: #aaa;
+    overflow-wrap: anywhere;
+}
+
+.arrow {
+    color: #999;
+    font-size: 23px;
+}
+
+/* INFORMATION */
+
+.info-card {
+    background: var(--card);
+    border: 1px solid #303030;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 15px;
+}
+
+.info-card h3 {
+    color: #ff4055;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.9;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #141414;
+    border-top: 1px solid #333;
+    z-index: 200;
+}
+
+.nav-inner {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    padding: 12px 5px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+    flex: 1;
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.nav-item.active {
+    color: #ff2035;
+}
+
+.nav-item .center-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#ff7020,#e50914);
+    border: 3px solid #ffbd45;
+    border-radius: 50%;
+    margin: -30px auto 5px;
+    color: white;
+}
+
+/* POPUP */
+
+dialog {
+    width: calc(100% - 40px);
+    max-width: 420px;
+    margin: auto;
+    padding: 25px;
+    background: #191919;
+    color: white;
+    border: 1px solid #ff2035;
+    border-radius: 18px;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+dialog h2 {
+    color: #ff4055;
+    margin-bottom: 15px;
+}
+
+dialog p {
+    font-size: 14px;
+    color: #bbb;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.close-btn {
+    width: 100%;
+    background: #e50914;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #252525;
+    border: 1px solid #ff2035;
+    padding: 15px 20px;
+    border-radius: 12px;
+    z-index: 500;
+    text-align: center;
+    max-width: 90%;
+    font-size: 13px;
+}
+
+.toast[hidden] {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+    color: #777;
+    line-height: 1.8;
+}
+
+@media(max-width:400px) {
+
+    .menu-item {
+        padding: 15px 10px;
+        gap: 8px;
+    }
+
+    .menu-text {
+        font-size: 12px;
+    }
+
+    .menu-value {
+        font-size: 10px;
+    }
+
+    .stats-header div {
+        font-size: 13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <h2>Agency</h2>
+
+    <button class="header-icon"
+            aria-label="Agency information"
+            onclick="openPopup('Agency Information',
+            'Community invitation preview. Statistics are sample values.')">
+        📋
+    </button>
+
+</header>
+
+<main class="container">
+
+    <!-- TOP SECTION -->
+
+    <section class="hero">
+
+        <h1>0</h1>
+
+        <div class="hero-label">
+            Yesterday's Activity Points
+        </div>
+
+        <p>Explore your community activity</p>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="statistics">
+
+        <div class="stats-header">
+
+            <div>Direct Members</div>
+
+            <div>Team Members</div>
+
+        </div>
+
+        <div class="stats-body">
+
+            <div class="stats-column">
+
+                <div class="stat">
+                    <h3>0</h3>
+                    <p>Number of registrations</p>
+                </div>
+
+                <div class="stat">
+                    <h3 class="green">0</h3>
+                    <p>Active members</p>
+                </div>
+
+                <div class="stat">
+                    <h3 class="orange">0</h3>
+                    <p>Activity points</p>
+                </div>
+
+                <div class="stat">
+                    <h3>0</h3>
+                    <p>New community members</p>
+                </div>
+
+            </div>
+
+            <div class="stats-column">
+
+                <div class="stat">
+                    <h3>0</h3>
+                    <p>Number of registrations</p>
+                </div>
+
+                <div class="stat">
+                    <h3 class="green">0</h3>
+                    <p>Active members</p>
+                </div>
+
+                <div class="stat">
+                    <h3 class="orange">0</h3>
+                    <p>Activity points</p>
+                </div>
+
+                <div class="stat">
+                    <h3>0</h3>
+                    <p>New community members</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INVITATION BUTTON -->
+
+    <div class="invitation">
+
+        <button class="invite-btn"
+                onclick="copyInvitationLink()">
+
+            INVITATION LINK
+
+        </button>
+
+    </div>
+
+    <!-- MENU -->
+
+    <section class="menu">
+
+        <button class="menu-item"
+                onclick="copyInvitationCode()">
+
+            <div class="menu-icon">📩</div>
+
+            <div class="menu-text">
+                Copy invitation code
+            </div>
+
+            <div class="menu-value"
+                 id="invitationCode">
+                Loading...
+            </div>
+
+            <div class="arrow">▣</div>
+
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Member Data',
+                'No community member data available.')">
+
+            <div class="menu-icon">👥</div>
+
+            <div class="menu-text">
+                Member Data
+            </div>
+
+            <div class="arrow">›</div>
+
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Activity Details',
+                'No activity records available.')">
+
+            <div class="menu-icon">📊</div>
+
+            <div class="menu-text">
+                Activity Details
+            </div>
+
+            <div class="arrow">›</div>
+
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Invitation History',
+                'Invitation tracking requires a server and database.')">
+
+            <div class="menu-icon">📋</div>
+
+            <div class="menu-text">
+                Invitation History
+            </div>
+
+            <div class="arrow">›</div>
+
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('Community Rules',
+                'Invitation codes are for community access only. No monetary rewards.')">
+
+            <div class="menu-icon">📖</div>
+
+            <div class="menu-text">
+                Community Rules
+            </div>
+
+            <div class="arrow">›</div>
+
+        </button>
+
+        <button class="menu-item"
+                onclick="openPopup('My Invitation Code',
+                invitationCode)">
+
+            <div class="menu-icon">🔑</div>
+
+            <div class="menu-text">
+                My Invitation Code
+            </div>
+
+            <div class="arrow">›</div>
+
+        </button>
+
+    </section>
+
+    <!-- INFORMATION -->
+
+    <section class="info-card">
+
+        <h3>Invitation Information</h3>
+
+        <p>Your local invitation code is generated
+           automatically and saved in your browser.</p>
+
+        <p>Community statistics shown above are
+           sample values.</p>
+
+        <p>No monetary rewards or commissions.</p>
+
+    </section>
+
+    <footer>
+
+        <h2 style="color:#ff2035">TREADE11</h2>
+
+        <p>Community and entertainment platform</p>
+
+        <p>© 2026 TREADE11</p>
+
+    </footer>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <div class="nav-inner">
+
+        <a href="index.html" class="nav-item">
+
+            <span>🏠</span>
+            Home
+
+        </a>
+
+        <a href="activity.html" class="nav-item">
+
+            <span>📋</span>
+            Activity
+
+        </a>
+
+        <a href="index.html#games" class="nav-item">
+
+            <span class="center-icon">🎮</span>
+            Games
+
+        </a>
+
+        <a href="promotion.html"
+           class="nav-item active">
+
+            <span>👥</span>
+            Promotion
+
+        </a>
+
+        <a href="Profile.html" class="nav-item">
+
+            <span>👤</span>
+            Account
+
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- POPUP -->
+
+<dialog id="popup">
+
+    <h2 id="popupTitle"></h2>
+
+    <p id="popupMessage"></p>
+
+    <button class="close-btn"
+            onclick="document.getElementById('popup').close()">
+
+        CLOSE
+
+    </button>
+
+</dialog>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"
+     role="status" hidden></div>
+
+<script>
+
+/* LOCAL INVITATION CODE */
+
+function generateInvitationCode() {
+
+    const bytes = new Uint8Array(8);
+
+    crypto.getRandomValues(bytes);
+
+    return "TR" + Array.from(bytes)
+        .map(byte => byte.toString(16).padStart(2,"0"))
+        .join("")
+        .toUpperCase();
+}
+
+/* SAVE CODE IN BROWSER */
+
+let invitationCode;
+
+try {
+
+    invitationCode =
+        localStorage.getItem("treade11CommunityCode");
+
+    if(!invitationCode) {
+
+        invitationCode = generateInvitationCode();
+
+        localStorage.setItem(
+            "treade11CommunityCode",
+            invitationCode
+        );
+    }
+
+} catch(error) {
+
+    invitationCode = generateInvitationCode();
+}
+
+document.getElementById("invitationCode")
+    .textContent = invitationCode;
+
+/* COPY TEXT */
+
+async function copyText(text,message) {
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        showToast(message);
+
+    } catch(error) {
+
+        openPopup("Copy manually",text);
+    }
+}
+
+/* COPY INVITATION CODE */
+
+function copyInvitationCode() {
+
+    copyText(
+        invitationCode,
+        "Invitation code copied!"
+    );
+}
+
+/* COPY COMMUNITY LINK */
+
+function copyInvitationLink() {
+
+    if(location.protocol === "file:") {
+
+        openPopup(
+            "Invitation Link",
+            "Host your website online before sharing a public link."
+        );
+
+        return;
+    }
+
+    const link = new URL(
+        "register.html",
+        window.location.href
+    );
+
+    copyText(
+        link.href,
+        "Community link copied!"
+    );
+}
+
+/* POPUP */
+
+function openPopup(title,message) {
+
+    document.getElementById("popupTitle")
+        .textContent = title;
+
+    document.getElementById("popupMessage")
+        .textContent = message;
+
+    const popup = document.getElementById("popup");
+
+    if(!popup.open) {
+
+        popup.showModal();
+    }
+}
+
+/* TOAST MESSAGE */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    clearTimeout(toastTimer);
+
+    toast.textContent = message;
+
+    toast.hidden = false;
+
+    toastTimer = setTimeout(() => {
+
+        toast.hidden = true;
+
+    },2500);
+}
+
+</script>
+
+</body>
+</html>

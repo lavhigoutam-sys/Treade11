@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | Deposit Preview</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #090909;
+    color: white;
+    padding-bottom: 120px;
+}
+
+button, input {
+    font: inherit;
+}
+
+button, a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button {
+    border: none;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #151515;
+    border-bottom: 1px solid #ff2035;
+}
+
+.header-inner {
+    max-width: 750px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 15px;
+}
+
+.back {
+    font-size: 30px;
+}
+
+header h2 {
+    font-size: 21px;
+}
+
+.history-btn {
+    background: transparent;
+    color: #ff4055;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 15px;
+}
+
+/* BALANCE CARD */
+
+.balance-card {
+    background: linear-gradient(135deg,#80000c,#ff2035);
+    padding: 25px;
+    border-radius: 18px;
+    min-height: 190px;
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #ffffff10;
+    top: -200px;
+    right: -70px;
+    pointer-events: none;
+}
+
+.balance-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.balance-row h1 {
+    font-size: 32px;
+}
+
+.refresh {
+    background: transparent;
+    font-size: 27px;
+}
+
+.card-number {
+    text-align: right;
+    letter-spacing: 5px;
+    margin-top: 35px;
+}
+
+/* PAYMENT METHOD PREVIEWS */
+
+.methods {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.method {
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px 5px;
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    overflow-wrap: anywhere;
+}
+
+.method span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.method small {
+    display: block;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* CHANNEL */
+
+.channel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #251216;
+    border: 1px solid #ff203560;
+    padding: 18px 12px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.channel-icon {
+    background: linear-gradient(135deg,#a50010,#ff4055);
+    border-radius: 15px;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.channel-info {
+    flex: 1;
+}
+
+.channel-info p {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+.channel-status {
+    color: #ff4055;
+    background: #ff203520;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* AMOUNT CARD */
+
+.amount-card {
+    background: #191919;
+    border: 1px solid #333;
+    padding: 20px 15px;
+    border-radius: 16px;
+    margin-top: 20px;
+}
+
+.amount-card h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.amount-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.amount-btn {
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 16px 8px;
+    color: #ff4055;
+    font-size: 20px;
+}
+
+.amount-btn.active {
+    background: #b90018;
+    border-color: #ff4055;
+    color: white;
+    box-shadow: 0 0 15px #ff203530;
+}
+
+.amount-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #282828;
+    border: 1px solid #444;
+    padding: 16px;
+    border-radius: 30px;
+    margin-top: 25px;
+}
+
+.amount-input span {
+    font-size: 24px;
+    color: #ff4055;
+}
+
+.amount-input input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+.clear-btn {
+    background: transparent;
+    color: #aaa;
+    font-size: 23px;
+}
+
+.error {
+    font-size: 12px;
+    color: #ff5262;
+    margin-top: 12px;
+}
+
+/* INSTRUCTIONS */
+
+.instructions, .history {
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.instructions h2, .history h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.instructions p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.instructions p::before {
+    content: "◆ ";
+    color: #ff4055;
+}
+
+.history p {
+    padding: 12px 0;
+    color: #aaa;
+    font-size: 13px;
+    border-bottom: 1px solid #333;
+}
+
+/* FIXED BOTTOM BUTTON */
+
+.bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #151515;
+    border-top: 1px solid #333;
+    z-index: 100;
+    box-shadow: 0 -5px 25px #0008;
+}
+
+.bottom-inner {
+    max-width: 750px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 15px;
+}
+
+.bottom-info {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.bottom-info strong {
+    color: #ff4055;
+}
+
+.deposit-btn {
+    background: linear-gradient(135deg,#a50010,#ff2035);
+    padding: 18px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.deposit-btn:disabled {
+    background: #333;
+    color: #777;
+    cursor: not-allowed;
+}
+
+/* POPUP */
+
+dialog {
+    width: calc(100% - 40px);
+    max-width: 400px;
+    margin: auto;
+    background: #191919;
+    color: white;
+    border: 1px solid #ff2035;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+dialog h2 {
+    color: #ff4055;
+    margin-bottom: 15px;
+}
+
+dialog p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+.close-btn {
+    width: 100%;
+    background: #e50914;
+    border-radius: 10px;
+    padding: 13px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+    color: #777;
+}
+
+@media(max-width:400px) {
+    .method {
+        font-size: 10px;
+    }
+
+    .method span {
+        font-size: 25px;
+    }
+
+    .amount-btn {
+        font-size: 17px;
+    }
+
+    .deposit-btn {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="wallet.html" class="back">‹</a>
+        <h2>Deposit</h2>
+
+        <button class="history-btn"
+                onclick="showHistory()">
+            History
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- BALANCE -->
+
+    <section class="balance-card">
+
+        <p>👛 Wallet Balance</p>
+
+        <div class="balance-row">
+            <h1 id="balance">28.12₹</h1>
+
+        </div>
+
+        <div class="card-number">
+            **** ****
+        </div>
+
+    </section>
+
+    <!-- PAYMENT METHOD PREVIEWS -->
+
+    <section class="methods">
+
+        <div class="method">
+            <span>▦</span>
+            UPI-QR
+            <small>Unavailable</small>
+        </div>
+
+        <div class="method">
+            <span>📱</span>
+            Innate UPI-QR
+            <small>Unavailable</small>
+        </div>
+
+        <div class="method">
+            <span>💳</span>
+            Paytm-QR
+            <small>Unavailable</small>
+        </div>
+
+        <div class="method">
+            <span>▦</span>
+            UPI-QR PAY
+            <small>Unavailable</small>
+        </div>
+
+        <div class="method">
+            <span>💎</span>
+            USDT-TRC20
+            <small>Unavailable</small>
+        </div>
+
+        <div class="method">
+            <span>💎</span>
+            USDT-BEP20
+            <small>Unavailable</small>
+        </div>
+
+        <div class="method">
+            <span>⚡</span>
+            ARPay
+            <small>Unavailable</small>
+        </div>
+
+    </section>
+
+    <!-- CHANNEL -->
+
+    <section class="channel">
+
+        <div class="channel-icon">✦</div>
+
+        <div class="channel-info">
+            <p>Preview Channel</p>
+            <h3>Practice Mode</h3>
+        </div>
+
+        <div class="channel-status">
+            INR only
+        </div>
+
+    </section>
+
+    <!-- AMOUNT SELECTION -->
+
+    <section class="amount-card">
+
+        <h2>👛 Select Amount</h2>
+
+        <div class="amount-grid"
+             id="amountGrid"></div>
+
+        <div class="amount-input">
+
+            <span>◆</span>
+
+            <input type="number"
+                   id="amount"
+                   min="100"
+                   max="50000"
+                   step="1"
+                   placeholder="100 - 50,000 Points"
+                   aria-label="Virtual points amount">
+
+            <button class="clear-btn"
+                    onclick="clearAmount()">
+                ⊗
+            </button>
+
+        </div>
+
+        <p class="error" id="error"></p>
+
+    </section>
+
+    <!-- INSTRUCTIONS -->
+
+    <section class="instructions">
+
+        <h2>📕 Preview Instructions</h2>
+
+        <p>Select an amount or enter your own
+           virtual points amount.</p>
+
+        <p>Minimum preview amount is 100 points.</p>
+
+        <p>Maximum preview amount is 50,000 points.</p>
+
+        <p>Payment methods are visual placeholders.</p>
+
+        <p>No real money, bank information or
+           payment details are collected.</p>
+
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="history" id="history">
+
+        <h2>Preview History</h2>
+
+        <div id="historyList">
+            <p>No preview records.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        TREADE11 © 2026 | Virtual Wallet
+    </footer>
+
+</main>
+
+<!-- FIXED BOTTOM BAR -->
+
+<div class="bottom-bar">
+
+    <div class="bottom-inner">
+
+        <div class="bottom-info">
+
+            Method · Real Money 
+
+            <br>
+
+            <strong id="selectedAmount">
+                Amount · 0 Points
+            </strong>
+
+        </div>
+
+        <button class="deposit-btn"
+                id="depositBtn"
+                onclick="previewDeposit()"
+                disabled>
+
+            Deposite
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- POPUP -->
+
+<dialog id="popup">
+
+    <h2 id="popupTitle"></h2>
+
+    <p id="popupMessage"></p>
+
+    <button class="close-btn"
+            onclick="document.getElementById('popup').close()">
+
+        CLOSE
+
+    </button>
+
+</dialog>
+
+<script>
+
+const balance = 1000;
+
+const amounts = [
+    100, 300, 500,
+    1000, 2000, 3000, 5000
+];
+
+const labels = [
+    "100", "300", "500",
+    "1K", "2K", "3K", "5K"
+];
+
+const input = document.getElementById("amount");
+
+const grid = document.getElementById("amountGrid");
+
+let records = [];
+
+/* CREATE AMOUNT BUTTONS */
+
+amounts.forEach((amount,index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "amount-btn";
+
+    button.textContent = labels[index];
+
+    button.dataset.amount = amount;
+
+    button.onclick = () => {
+
+        input.value = amount;
+
+        validateAmount();
+    };
+
+    grid.appendChild(button);
+});
+
+/* VALIDATE AMOUNT */
+
+function validateAmount() {
+
+    const amount = Number(input.value);
+
+    const valid =
+        Number.isInteger(amount) &&
+        amount >= 100 &&
+        amount <= 50000;
+
+    document.getElementById("depositBtn")
+        .disabled = !valid;
+
+    document.getElementById("selectedAmount")
+        .textContent = "Amount · " +
+        (valid ? amount.toLocaleString() : "0") +
+        " Points";
+
+    document.getElementById("error")
+        .textContent = input.value && !valid
+        ? "Enter a whole number between 100 and 50,000."
+        : "";
+
+    document.querySelectorAll(".amount-btn")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                Number(button.dataset.amount) === amount
+            );
+        });
+
+    return valid;
+}
+
+input.addEventListener("input",validateAmount);
+
+/* CLEAR AMOUNT */
+
+function clearAmount() {
+
+    input.value = "";
+
+    validateAmount();
+}
+
+/* REFRESH BALANCE */
+
+function refreshBalance() {
+
+    document.getElementById("balance")
+        .textContent =
+        balance.toLocaleString() + " Points";
+}
+
+/* PREVIEW */
+
+function previewDeposit() {
+
+    if(!validateAmount()) return;
+
+    const amount = Number(input.value);
+
+    records.unshift(
+        amount.toLocaleString() +
+        " Points | Preview only"
+    );
+
+    renderHistory();
+
+    showPopup(
+        "Preview Complete",
+        "Selected amount: " +
+        amount.toLocaleString() +
+        " virtual points. No payment has been made."
+    );
+
+    clearAmount();
+}
+
+/* HISTORY */
+
+function renderHistory() {
+
+    const list =
+        document.getElementById("historyList");
+
+    list.replaceChildren();
+
+    records.slice(0,20).forEach(record => {
+
+        const row = document.createElement("p");
+
+        row.textContent = record;
+
+        list.appendChild(row);
+    });
+}
+
+function showHistory() {
+
+    document.getElementById("history")
+        .scrollIntoView({behavior:"smooth"});
+}
+
+/* POPUP */
+
+function showPopup(title,message) {
+
+    document.getElementById("popupTitle")
+        .textContent = title;
+
+    document.getElementById("popupMessage")
+        .textContent = message;
+
+    document.getElementById("popup").showModal();
+}
+
+validateAmount();
+
+</script>
+
+</body>
+</html>

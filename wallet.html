@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | Wallet</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #090909;
+    color: white;
+    padding-bottom: 100px;
+}
+
+button, a {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button {
+    border: none;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(135deg,#750009,#ff2035);
+    padding: 20px 15px 30px;
+    text-align: center;
+}
+
+.header-top {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.header-top h2 {
+    font-size: 24px;
+}
+
+.back {
+    position: absolute;
+    left: 10px;
+    top: -5px;
+    font-size: 35px;
+}
+
+.wallet-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.balance {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.balance-label {
+    color: #eee;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.summary h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.summary p {
+    font-size: 13px;
+    color: #eee;
+}
+
+/* WALLET CARD */
+
+.wallet-card {
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 18px;
+    padding: 25px 15px;
+    margin: 20px 15px;
+}
+
+.wallet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.wallet-box {
+    text-align: center;
+}
+
+.circle {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    border: 12px solid #ff2035;
+    display: grid;
+    place-items: center;
+    margin: 10px auto 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.circle.empty {
+    border-color: #333;
+}
+
+.wallet-box h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.wallet-box p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#b90018,#ff4055);
+    margin-top: 30px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* WALLET MENU */
+
+.wallet-menu {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.menu-item {
+    background: transparent;
+    text-align: center;
+    font-size: 12px;
+}
+
+.menu-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    margin: 0 auto 12px;
+}
+
+.orange {
+    background: linear-gradient(135deg,#b75b00,#ffb34b);
+}
+
+.blue {
+    background: linear-gradient(135deg,#0057b8,#6bb9ff);
+}
+
+.red {
+    background: linear-gradient(135deg,#a50010,#ff5262);
+}
+
+.green {
+    background: linear-gradient(135deg,#006c49,#38d99c);
+}
+
+/* HISTORY */
+
+.history {
+    margin: 20px 15px;
+    padding: 20px;
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 16px;
+}
+
+.history h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ff2035;
+    padding-left: 10px;
+}
+
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+}
+
+.history-row:last-child {
+    border-bottom: none;
+}
+
+.history-row strong {
+    color: #35dc92;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #141414;
+    border-top: 1px solid #333;
+    z-index: 100;
+}
+
+.nav-inner {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    padding: 12px 5px;
+}
+
+.nav-item {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.nav-item.active {
+    color: #ff2035;
+}
+
+.center-icon {
+    width: 58px;
+    height: 58px;
+    display: grid !important;
+    place-items: center;
+    margin: -30px auto 5px !important;
+    background: linear-gradient(135deg,#ff7020,#e50914);
+    border: 3px solid #ffbd45;
+    border-radius: 50%;
+    color: white;
+}
+
+/* POPUP */
+
+dialog {
+    width: calc(100% - 40px);
+    max-width: 400px;
+    margin: auto;
+    background: #191919;
+    color: white;
+    border: 1px solid #ff2035;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+dialog h2 {
+    color: #ff2035;
+    margin-bottom: 15px;
+}
+
+dialog p {
+    color: #bbb;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.close-btn {
+    width: 100%;
+    padding: 13px;
+    background: #e50914;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+    font-size: 12px;
+}
+
+@media(max-width:400px) {
+    .circle {
+        width: 110px;
+        height: 110px;
+        border-width: 10px;
+    }
+
+    .menu-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+    }
+
+    .menu-item {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <section class="header">
+
+        <div class="header-top">
+            <a href="Profile.html" class="back">‹</a>
+            <h2>Wallet</h2>
+        </div>
+
+        <div class="wallet-icon">👛</div>
+
+        <div class="balance" id="totalBalance">
+            28.12₹
+        </div>
+
+        <p class="balance-label">Total Virtual Balance</p>
+
+        <div class="summary">
+
+            <div>
+                <h3 id="usedPoints">0</h3>
+                <p>Total Points Used</p>
+            </div>
+
+            <div>
+                <h3 id="earnedPoints">28.12₹</h3>
+                <p>Total Points Received</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WALLET DETAILS -->
+
+    <section class="wallet-card">
+
+        <div class="wallet-grid">
+
+            <div class="wallet-box">
+
+                <div class="circle">100%</div>
+
+                <h3 id="mainBalance">28.12₹</h3>
+
+                <p>Main Wallet</p>
+
+            </div>
+
+            <div class="wallet-box">
+
+                <div class="circle empty">0%</div>
+
+                <h3>0</h3>
+
+                <p>Game Wallet</p>
+
+            </div>
+
+        </div>
+
+        <button class="main-btn"
+                onclick="refreshWallet()">
+
+            Refresh Main Wallet
+
+        </button>
+
+        <!-- WALLET MENU -->
+
+        <div class="wallet-menu">
+
+            <button class="menu-item"
+                    onclick="resetWallet()">
+
+                <div class="menu-icon orange">👛</div>
+
+                Reset Points
+
+            </button>
+
+            <button class="menu-item"
+                    onclick="showPopup('Points Used',
+                    'No practice points have been used.')">
+
+                <div class="menu-icon blue">💳</div>
+
+                Points Used
+
+            </button>
+
+            <button class="menu-item"
+                    onclick="goToHistory()">
+
+                <div class="menu-icon red">📋</div>
+
+                Points History
+
+            </button>
+
+            <a class="menu-item"
+               href="activity.html#history">
+
+                <div class="menu-icon green">📊</div>
+
+                Activity History
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="history" id="history">
+
+        <h2>Wallet History</h2>
+
+        <div id="historyList">
+
+            <div class="history-row">
+                <span>Initial practice balance</span>
+                <strong>28.12₹</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        TREADE11 • Virtual Wallet<br>
+        Points have no monetary value.
+    </footer>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <div class="nav-inner">
+
+        <a href="index.html" class="nav-item">
+            <span>🏠</span>
+            Home
+        </a>
+
+        <a href="activity.html" class="nav-item">
+            <span>📋</span>
+            Activity
+        </a>
+
+        <a href="index.html#games" class="nav-item">
+            <span class="center-icon">🎮</span>
+            Games
+        </a>
+
+        <a href="promotion.html" class="nav-item">
+            <span>👥</span>
+            Promotion
+        </a>
+
+        <a href="Profile.html" class="nav-item active">
+            <span>👤</span>
+            Account
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- POPUP -->
+
+<dialog id="popup">
+
+    <h2 id="popupTitle"></h2>
+
+    <p id="popupMessage"></p>
+
+    <button class="close-btn"
+            onclick="document.getElementById('popup').close()">
+
+        CLOSE
+
+    </button>
+
+</dialog>
+
+<script>
+
+let balance =28.12;
+
+function updateWallet() {
+
+    document.getElementById("totalBalance")
+        .textContent = balance.toLocaleString() + " Points";
+
+    document.getElementById("mainBalance")
+        .textContent = balance.toLocaleString();
+}
+
+function refreshWallet() {
+
+    updateWallet();
+
+    showPopup(
+        "Wallet Updated",
+        "Your virtual wallet balance is " + balance + " ."
+    );
+}
+
+function resetWallet() {
+
+    balance = 28.12;
+
+    updateWallet();
+
+    const row = document.createElement("div");
+
+    row.className = "history-row";
+
+    const name = document.createElement("span");
+    name.textContent = "Practice balance reset";
+
+    const amount = document.createElement("strong");
+    amount.textContent = "28.12₹ Points";
+
+    row.append(name,amount);
+
+    document.getElementById("historyList")
+        .prepend(row);
+
+    showPopup(
+        "Wallet Reset",
+        "Your practice wallet has been reset."
+    );
+}
+
+function goToHistory() {
+
+    document.getElementById("history")
+        .scrollIntoView({behavior:"smooth"});
+}
+
+function showPopup(title,message) {
+
+    document.getElementById("popupTitle")
+        .textContent = title;
+
+    document.getElementById("popupMessage")
+        .textContent = message;
+
+    const popup = document.getElementById("popup");
+
+    if(!popup.open) {
+        popup.showModal();
+    }
+}
+
+updateWallet();
+
+</script>
+
+</body>
+</html>

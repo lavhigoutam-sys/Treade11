@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | VIP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #090909;
+    color: white;
+}
+
+button, a {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding-bottom: 30px;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(120deg,#90000e,#ff2035);
+    padding: 20px;
+    text-align: center;
+}
+
+header h2 {
+    font-size: 24px;
+}
+
+.back {
+    position: absolute;
+    left: 20px;
+    top: 12px;
+    font-size: 35px;
+}
+
+/* PROFILE */
+
+.profile-section {
+    background: linear-gradient(135deg,#90000e,#ff2035);
+    padding: 25px 20px 65px;
+    border-radius: 0 0 25px 25px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff80;
+}
+
+.vip-badge {
+    display: inline-block;
+    background: linear-gradient(135deg,#536a88,#b9d2e9);
+    padding: 6px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.profile h3 {
+    font-size: 22px;
+}
+
+/* EXPERIENCE */
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: -35px 15px 20px;
+    position: relative;
+}
+
+.stat {
+    background: #191919;
+    border: 1px solid #333;
+    padding: 20px 10px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.stat h2 {
+    color: #ff4055;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.notice {
+    margin: 20px 15px;
+    padding: 15px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: #191919;
+    color: #aaa;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* VIP SLIDER */
+
+.vip-slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding: 5px 20px 20px;
+    scrollbar-width: none;
+}
+
+.vip-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.vip-card {
+    flex: 0 0 88%;
+    min-height: 230px;
+    padding: 22px;
+    border-radius: 17px;
+    scroll-snap-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #0005;
+}
+
+.vip-card::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #ffffff15;
+    transform: rotate(45deg);
+    right: -100px;
+    top: -100px;
+    pointer-events: none;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-top h1 {
+    font-size: 32px;
+}
+
+.medal {
+    font-size: 65px;
+}
+
+.status {
+    font-size: 12px;
+    background: #0003;
+    padding: 6px 10px;
+    border-radius: 15px;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.progress {
+    height: 10px;
+    background: #0004;
+    border-radius: 20px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #ffe17c;
+    border-radius: 20px;
+}
+
+.card-description {
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.slider-controls button {
+    width: 38px;
+    height: 38px;
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+/* BENEFITS */
+
+.section {
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 16px;
+    margin: 20px 15px;
+    padding: 20px 15px;
+}
+
+.section-title {
+    font-size: 20px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #333;
+    margin-bottom: 15px;
+}
+
+.benefit-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+}
+
+.benefit-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#8e0010,#ff4055);
+    border-radius: 14px;
+    font-size: 32px;
+}
+
+.benefit-info {
+    flex: 1;
+}
+
+.benefit-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.benefit-info p {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.reward {
+    border: 1px solid #e7b452;
+    color: #e7b452;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 12px;
+}
+
+/* BENEFIT CARDS */
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.benefit-card {
+    background: #252525;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.reward-image {
+    min-height: 130px;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    background: radial-gradient(circle,#ff7050,#a50010);
+}
+
+.reward-content {
+    padding: 15px 10px;
+}
+
+.reward-content h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.reward-content p {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.reward-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #ff4055;
+    color: #ff4055;
+    padding: 11px 5px;
+    border-radius: 25px;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+/* HISTORY AND RULES */
+
+.tabs {
+    display: flex;
+    background: #191919;
+    margin: 20px 15px 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tab {
+    flex: 1;
+    background: transparent;
+    color: #999;
+    padding: 18px;
+    border-bottom: 3px solid transparent;
+}
+
+.tab.active {
+    color: #ff4055;
+    border-bottom-color: #ff2035;
+}
+
+.tab-content {
+    margin: 0 15px;
+    padding: 20px 15px;
+    background: #191919;
+    border-radius: 0 0 12px 12px;
+}
+
+.history-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #333;
+}
+
+.history-item h3 {
+    font-size: 16px;
+    color: #62a9ff;
+    margin-bottom: 10px;
+}
+
+.history-item p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.history-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #999;
+}
+
+.exp {
+    color: #35df92;
+}
+
+.rules p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+dialog {
+    width: calc(100% - 40px);
+    max-width: 400px;
+    margin: auto;
+    background: #191919;
+    color: white;
+    border: 1px solid #ff2035;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+dialog p {
+    color: #aaa;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 12px;
+}
+
+@media(max-width:400px) {
+    .medal {
+        font-size: 48px;
+    }
+
+    .benefit-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 25px;
+    }
+
+    .benefit-info h3 {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="Profile.html" class="back">‹</a>
+    <h2>VIP</h2>
+</header>
+
+<main class="container">
+
+    <!-- PROFILE -->
+
+    <section class="profile-section">
+
+        <div class="profile">
+
+            <img class="avatar"
+                 id="avatar"
+                 src="images/profile.png"
+                 alt="Profile photo">
+
+            <div>
+                <div class="vip-badge" id="vipBadge">
+                    🛡 VIP0
+                </div>
+
+                <h3 id="username">PLAYER</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2 id="totalExp">0 EXP</h2>
+            <p>My Experience</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="currentLevel">VIP0</h2>
+            <p>Current Level</p>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        Explore VIP levels and arcade achievements.
+        EXP has no monetary value.
+    </div>
+
+    <!-- VIP LEVEL CARDS -->
+
+    <section class="vip-slider"
+             id="vipSlider"></section>
+
+    <div class="slider-controls">
+
+        <button onclick="changeLevel(-1)">‹</button>
+
+        <span id="levelIndicator">VIP0 / VIP10</span>
+
+        <button onclick="changeLevel(1)">›</button>
+
+    </div>
+
+    <!-- BENEFITS -->
+
+    <section class="section">
+
+        <h2 class="section-title" id="benefitTitle">
+            💎 VIP0 Benefits
+        </h2>
+
+        <div class="benefit-row">
+
+            <div class="benefit-icon">🎁</div>
+
+            <div class="benefit-info">
+                <h3>Level Achievement</h3>
+                <p>Unlock a new profile badge.</p>
+            </div>
+
+            <span class="reward" id="badgeReward">
+                VIP0
+            </span>
+
+        </div>
+
+        <div class="benefit-row">
+
+            <div class="benefit-icon">🏅</div>
+
+            <div class="benefit-info">
+                <h3>Achievement Collection</h3>
+                <p>Collect cosmetic achievements.</p>
+            </div>
+
+            <span class="reward">Badge</span>
+
+        </div>
+
+        <div class="benefit-row">
+
+            <div class="benefit-icon">👑</div>
+
+            <div class="benefit-info">
+                <h3>Profile Appearance</h3>
+                <p>Exclusive cosmetic profile theme.</p>
+            </div>
+
+            <span class="reward">Theme</span>
+
+        </div>
+
+    </section>
+
+    <!-- MY BENEFITS -->
+
+    <section class="section">
+
+        <h2 class="section-title">👑 My Benefits</h2>
+
+        <div class="benefit-grid">
+
+            <div class="benefit-card">
+
+                <div class="reward-image">🎁</div>
+
+                <div class="reward-content">
+
+                    <h3>Level Achievements</h3>
+
+                    <p>View your unlocked profile badges.</p>
+
+                    <button class="reward-btn"
+                            onclick="showDetails('Level Achievements',
+                            'Your current profile badge is VIP' + userLevel)">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <div class="reward-image">🏆</div>
+
+                <div class="reward-content">
+
+                    <h3>Achievement Collection</h3>
+
+                    <p>Explore arcade milestones.</p>
+
+                    <button class="reward-btn"
+                            onclick="showDetails('Achievements',
+                            'Achievements are cosmetic profile items.')">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <div class="reward-image">💎</div>
+
+                <div class="reward-content">
+
+                    <h3>VIP Profile Theme</h3>
+
+                    <p>Discover exclusive level designs.</p>
+
+                    <button class="reward-btn"
+                            onclick="showDetails('Profile Theme',
+                            'Swipe through VIP cards to preview different themes.')">
+                        Check Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HISTORY AND RULES -->
+
+    <div class="tabs">
+
+        <button class="tab active"
+                id="historyTab"
+                onclick="switchTab('history')">
+            History
+        </button>
+
+        <button class="tab"
+                id="rulesTab"
+                onclick="switchTab('rules')">
+            Rules
+        </button>
+
+    </div>
+
+    <section class="tab-content"
+             id="historyContent">
+
+        <div class="history-item">
+
+            <h3>Profile Experience</h3>
+
+            <p>Current arcade experience</p>
+
+            <div class="history-bottom">
+                <span>Current status</span>
+                <span class="exp" id="historyExp">
+                    0 EXP
+                </span>
+            </div>
+
+        </div>
+
+        <div class="history-item">
+
+            <h3 style="color:#35df92">
+                Current Achievement
+            </h3>
+
+            <p id="historyLevel">
+                VIP0 profile badge
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="tab-content rules"
+             id="rulesContent" hidden>
+
+        <p>◆ VIP levels range from VIP0 to VIP10.</p>
+
+        <p>◆ Experience represents arcade achievements.</p>
+
+        <p>◆ Higher levels unlock cosmetic profile badges.</p>
+
+        <p>◆ EXP cannot be exchanged for money.</p>
+
+        <p>◆ This page is a frontend profile preview.</p>
+
+    </section>
+
+    <footer>
+        TREADE11 © 2026 | VIP Profile
+    </footer>
+
+</main>
+
+<!-- DETAILS POPUP -->
+
+<dialog id="popup">
+
+    <h2 id="popupTitle"></h2>
+
+    <p id="popupMessage"></p>
+
+    <button class="reward-btn"
+            onclick="document.getElementById('popup').close()">
+        CLOSE
+    </button>
+
+</dialog>
+
+<script>
+
+/* PROFILE STORAGE */
+
+function getData(key,fallback) {
+    try {
+        return localStorage.getItem(key) ?? fallback;
+    } catch(error) {
+        return fallback;
+    }
+}
+
+const username = getData("treade11Username","PLAYER");
+
+const photo = getData("treade11Photo","");
+
+const storedExp = Number(getData("treade11EXP","0"));
+
+const userExp = Number.isFinite(storedExp)
+    ? Math.max(0,Math.floor(storedExp))
+    : 0;
+
+/* VIP REQUIREMENTS */
+
+const requirements = [
+    0,
+    1000,
+    3000,
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    200000,
+    500000,
+    1000000
+];
+
+/* VIP COLORS */
+
+const colors = [
+    "linear-gradient(135deg,#333,#666)",
+    "linear-gradient(135deg,#536a88,#9fb9d4)",
+    "linear-gradient(135deg,#9b591d,#f3b76b)",
+    "linear-gradient(135deg,#a87a00,#f4d76e)",
+    "linear-gradient(135deg,#00777a,#49c9ce)",
+    "linear-gradient(135deg,#5423a8,#ae79ff)",
+    "linear-gradient(135deg,#064d99,#65baff)",
+    "linear-gradient(135deg,#880012,#ff5262)",
+    "linear-gradient(135deg,#14552e,#55d991)",
+    "linear-gradient(135deg,#502a08,#e5b95a)",
+    "linear-gradient(135deg,#181818,#b99435)"
+];
+
+let userLevel = 0;
+
+requirements.forEach((required,index) => {
+    if(userExp >= required) {
+        userLevel = index;
+    }
+});
+
+let selectedLevel = userLevel;
+
+/* LOAD PROFILE */
+
+document.getElementById("username")
+    .textContent = username;
+
+document.getElementById("totalExp")
+    .textContent = userExp.toLocaleString() + " EXP";
+
+document.getElementById("currentLevel")
+    .textContent = "VIP" + userLevel;
+
+document.getElementById("vipBadge")
+    .textContent = "🛡 VIP" + userLevel;
+
+document.getElementById("historyExp")
+    .textContent = userExp.toLocaleString() + " EXP";
+
+document.getElementById("historyLevel")
+    .textContent = "VIP" + userLevel + " profile badge";
+
+const avatar = document.getElementById("avatar");
+
+avatar.onerror = function() {
+
+    avatar.onerror = null;
+
+    avatar.src = "data:image/svg+xml," +
+        encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#333"/><circle cx="50" cy="35" r="20" fill="#aaa"/><ellipse cx="50" cy="90" rx="35" ry="35" fill="#aaa"/></svg>'
+        );
+};
+
+avatar.src = photo || "images/profile.png";
+
+/* GENERATE VIP CARDS */
+
+const slider = document.getElementById("vipSlider");
+
+requirements.forEach((required,level) => {
+
+    const percent = required === 0
+        ? 100
+        : Math.min(100,(userExp / required) * 100);
+
+    const achieved = userLevel >= level;
+
+    const card = document.createElement("article");
+
+    card.className = "vip-card";
+
+    card.style.background = colors[level];
+
+    card.innerHTML = `
+        <div class="card-top">
+
+            <div>
+                <h1>VIP${level}</h1>
+
+                <span class="status">
+                    ${achieved ? "✓ Achieved" : "🔒 Locked"}
+                </span>
+            </div>
+
+            <div class="medal">
+                ${level >= 8 ? "👑" : level >= 4 ? "💎" : "🏅"}
+            </div>
+
+        </div>
+
+        <div class="progress-info">
+
+            <span>
+                ${Math.min(userExp,required).toLocaleString()}
+                / ${required.toLocaleString()} EXP
+            </span>
+
+            <span>${percent.toFixed(1)}%</span>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill"
+                 style="width:${percent}%"></div>
+        </div>
+
+        <p class="card-description">
+            ${achieved
+                ? "Level achievement unlocked"
+                : (required-userExp).toLocaleString() +
+                  " EXP remaining"}
+        </p>
+    `;
+
+    slider.appendChild(card);
+});
+
+/* SLIDER */
+
+function updateSelectedLevel(level) {
+
+    selectedLevel = level;
+
+    document.getElementById("levelIndicator")
+        .textContent = "VIP" + level + " / VIP10";
+
+    document.getElementById("benefitTitle")
+        .textContent = "💎 VIP" + level + " Benefits";
+
+    document.getElementById("badgeReward")
+        .textContent = "VIP" + level;
+}
+
+function goToLevel(level,behavior="smooth") {
+
+    level = Math.max(0,Math.min(10,level));
+
+    const card = slider.children[level];
+
+    const position =
+        card.offsetLeft - slider.offsetLeft -
+        (slider.clientWidth-card.clientWidth)/2;
+
+    slider.scrollTo({
+        left: position,
+        behavior: behavior
+    });
+
+    updateSelectedLevel(level);
+}
+
+function changeLevel(direction) {
+
+    goToLevel(selectedLevel + direction);
+}
+
+let scrollTimer;
+
+slider.addEventListener("scroll",() => {
+
+    clearTimeout(scrollTimer);
+
+    scrollTimer = setTimeout(() => {
+
+        const center =
+            slider.getBoundingClientRect().left +
+            slider.clientWidth/2;
+
+        let closest = 0;
+        let distance = Infinity;
+
+        Array.from(slider.children).forEach((card,index) => {
+
+            const rect = card.getBoundingClientRect();
+
+            const difference = Math.abs(
+                rect.left + rect.width/2 - center
+            );
+
+            if(difference < distance) {
+                distance = difference;
+                closest = index;
+            }
+        });
+
+        updateSelectedLevel(closest);
+
+    },120);
+});
+
+/* HISTORY AND RULES */
+
+function switchTab(tab) {
+
+    const history = tab === "history";
+
+    document.getElementById("historyContent")
+        .hidden = !history;
+
+    document.getElementById("rulesContent")
+        .hidden = history;
+
+    document.getElementById("historyTab")
+        .classList.toggle("active",history);
+
+    document.getElementById("rulesTab")
+        .classList.toggle("active",!history);
+}
+
+/* DETAILS POPUP */
+
+function showDetails(title,message) {
+
+    document.getElementById("popupTitle")
+        .textContent = title;
+
+    document.getElementById("popupMessage")
+        .textContent = message;
+
+    document.getElementById("popup").showModal();
+}
+
+requestAnimationFrame(() => {
+    goToLevel(userLevel,"instant");
+});
+
+</script>
+
+</body>
+</html>

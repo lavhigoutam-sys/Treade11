@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>TREADE11 | Register</title>
+
+<style>
+
+:root {
+    --red: #ff202e;
+    --dark-red: #b9000d;
+    --black: #090909;
+    --card: #141414;
+    --border: #303030;
+    --white: #ffffff;
+    --muted: #999999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #450008, transparent 45%),
+        #090909;
+    color: white;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+/* HEADER */
+
+.header {
+    padding: 24px;
+    background: linear-gradient(135deg, #180000, #b9000d);
+    border-bottom: 1px solid var(--red);
+    box-shadow: 0 5px 35px #ff000020;
+}
+
+.top {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+    background: #ffffff10;
+    color: white;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+.logo {
+    font-size: clamp(24px, 6vw, 35px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px #ff303080;
+}
+
+.logo span {
+    color: #ff5353;
+}
+
+.language {
+    font-size: 13px;
+    background: #ffffff15;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    animation: fadeIn 0.6s ease;
+}
+
+.register-card {
+    background: linear-gradient(145deg, #1b1b1b, #101010);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 15px 60px #00000080;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.demo-label {
+    display: inline-block;
+    padding: 7px 15px;
+    margin-bottom: 18px;
+    background: #ff202e12;
+    border: 1px solid #ff202e40;
+    color: #ff5353;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* TABS */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    background: #080808;
+    border: 1px solid #292929;
+    border-radius: 14px;
+    padding: 6px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    width: 50%;
+    padding: 15px 8px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.tab.active {
+    background: linear-gradient(135deg, #b9000d, #ff202e);
+    color: white;
+    box-shadow: 0 4px 15px #ff202e30;
+}
+
+/* INPUT FIELDS */
+
+.field {
+    margin-bottom: 22px;
+}
+
+.field-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #dddddd;
+}
+
+.input {
+    width: 100%;
+    height: 55px;
+    padding: 16px;
+    background: #0c0c0c;
+    color: white;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.input::placeholder {
+    color: #777777;
+    font-size: 14px;
+}
+
+.input:focus,
+.country:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px #ff202e15;
+}
+
+.phone-box {
+    display: flex;
+    gap: 10px;
+}
+
+.country {
+    width: 85px;
+    flex-shrink: 0;
+    background: #0c0c0c;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    color: white;
+    padding: 10px;
+    outline: none;
+    cursor: pointer;
+}
+
+.phone-box .input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* PASSWORD */
+
+.password-box {
+    position: relative;
+}
+
+.password-box .input {
+    padding-right: 65px;
+}
+
+.eye {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #999999;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.eye:hover {
+    color: var(--red);
+}
+
+.password-hint {
+    font-size: 11px;
+    color: #999999;
+    margin-top: 8px;
+}
+
+/* TERMS */
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #aaaaaa;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+.terms input {
+    accent-color: var(--red);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* BUTTONS */
+
+.register-btn {
+    width: 100%;
+    height: 56px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(100deg, #b9000d, #ff202e);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px #ff000030;
+}
+
+.register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 35px #ff000050;
+}
+
+.register-btn:active {
+    transform: scale(0.98);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #999999;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #333333;
+}
+
+.login-btn {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    border: 1px solid var(--red);
+    border-radius: 13px;
+    background: #ff202e08;
+    color: #ff4040;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: var(--red);
+    color: white;
+}
+
+/* MESSAGES */
+
+.message {
+    display: none;
+    padding: 13px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.error {
+    display: block;
+    background: #ff202e15;
+    border: 1px solid #ff202e;
+    color: #ff6666;
+}
+
+.message.success {
+    display: block;
+    background: #00ff0010;
+    border: 1px solid #269b45;
+    color: #66dd88;
+}
+
+.notice {
+    text-align: center;
+    color: #999999;
+    font-size: 11px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #888888;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer strong {
+    color: #dddddd;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 450px) {
+    .header {
+        padding: 18px;
+    }
+
+    .container {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .register-card {
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="top">
+
+        <a href="index.html"
+           class="back"
+           aria-label="Back to login">
+            &#8249;
+        </a>
+
+        <div class="logo">
+            TREADE<span>11</span>
+        </div>
+
+        <div class="language">
+            🇮🇳 EN
+        </div>
+
+    </div>
+
+</header>
+
+<!-- REGISTER CARD -->
+
+<main class="container">
+
+    <section class="register-card">
+
+        <div class="welcome">
+
+            <div class="demo-label">
+                TREADE11 •
+            </div>
+
+            <h1>Create Account</h1>
+
+            <p>
+                Register with your phone number or email
+                to explore the Treade11 platform.
+            </p>
+
+        </div>
+
+        <!-- REGISTRATION TABS -->
+
+        <div class="tabs">
+
+            <button class="tab active"
+                    id="phoneTab"
+                    type="button"
+                    aria-pressed="true"
+                    onclick="switchTab('phone')">
+                📱 Phone Number
+            </button>
+
+            <button class="tab"
+                    id="emailTab"
+                    type="button"
+                    aria-pressed="false"
+                    onclick="switchTab('email')">
+                ✉ Email
+            </button>
+
+        </div>
+
+        <form id="registerForm" autocomplete="off">
+
+            <!-- PHONE NUMBER -->
+
+            <div class="field" id="phoneSection">
+
+                <label class="field-title" for="phone">
+                    Phone Number
+                </label>
+
+                <div class="phone-box">
+
+                    <select class="country"
+                            id="country"
+                            aria-label="Country code">
+
+                        <option value="+91">+91</option>
+                        <option value="+1">+1</option>
+                        <option value="+44">+44</option>
+                        <option value="+971">+971</option>
+
+                    </select>
+
+                    <input class="input"
+                           id="phone"
+                           type="tel"
+                           inputmode="numeric"
+                           maxlength="15"
+                           placeholder="Enter phone number"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- EMAIL ADDRESS -->
+
+            <div class="field hidden" id="emailSection">
+
+                <label class="field-title" for="email">
+                    Email Address
+                </label>
+
+                <input class="input"
+                       id="email"
+                       type="email"
+                       placeholder="demo@example.com"
+                       disabled>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="field">
+
+                <label class="field-title" for="password">
+                    Set Password
+                </label>
+
+                <div class="password-box">
+
+                    <input class="input"
+                           id="password"
+                           type="password"
+                           minlength="8"
+                           placeholder="Enter password"
+                           required>
+
+                    <button class="eye"
+                            type="button"
+                            onclick="togglePassword('password', this)">
+                        SHOW
+                    </button>
+
+                </div>
+
+                <p class="password-hint">
+                    Password must contain at least 8 characters.
+                </p>
+
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="field">
+
+                <label class="field-title" for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-box">
+
+                    <input class="input"
+                           id="confirmPassword"
+                           type="password"
+                           placeholder="Confirm password"
+                           required>
+
+                    <button class="eye"
+                            type="button"
+                            onclick="togglePassword('confirmPassword', this)">
+                        SHOW
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- INVITATION CODE -->
+
+            <div class="field">
+
+                <label class="field-title" for="inviteCode">
+                    Invitation Code (Optional)
+                </label>
+
+                <input class="input"
+                       id="inviteCode"
+                       type="text"
+                       maxlength="20"
+                       placeholder="Enter invitation code">
+
+            </div>
+
+            <!-- USER AGREEMENT -->
+
+            <label class="terms">
+
+                <input type="checkbox"
+                       id="agreement"
+                       required>
+
+                <span>
+                    I understand that this is a online betting website if i loss my money so this is my responsibility and i will not hold the website responsible for my loss.
+                </span>
+
+            </label>
+
+            <!-- MESSAGE -->
+
+            <div id="message"
+                 class="message"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <!-- REGISTER BUTTON -->
+
+           <button class="register-btn"
+        id="registerButton"
+        type="submit">
+    REGISTER
+</button>
+
+        </form>
+
+        <div class="divider">
+            Already have an account?
+        </div>
+
+        <!-- LOGIN BUTTON -->
+
+      <a href="login.html" class="login-btn">
+    LOG IN
+</a>
+
+        <p class="notice">
+            
+        </p>
+
+    </section>
+
+    <footer class="footer">
+
+        <strong>TREADE11</strong>
+
+        <p>© 2026 TREADE11. All rights reserved.</p>
+
+    </footer>
+
+</main>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let activeTab = "phone";
+
+function switchTab(type) {
+
+    activeTab = type;
+
+    const isPhone = type === "phone";
+
+    const phone = document.getElementById("phone");
+    const email = document.getElementById("email");
+
+    const phoneTab = document.getElementById("phoneTab");
+    const emailTab = document.getElementById("emailTab");
+
+    document.getElementById("phoneSection")
+        .classList.toggle("hidden", !isPhone);
+
+    document.getElementById("emailSection")
+        .classList.toggle("hidden", isPhone);
+
+    phoneTab.classList.toggle("active", isPhone);
+    emailTab.classList.toggle("active", !isPhone);
+
+    phoneTab.setAttribute("aria-pressed", isPhone);
+    emailTab.setAttribute("aria-pressed", !isPhone);
+
+    phone.disabled = !isPhone;
+    phone.required = isPhone;
+
+    email.disabled = isPhone;
+    email.required = !isPhone;
+
+    document.getElementById("message").className = "message";
+}
+
+function togglePassword(id, button) {
+
+    const input = document.getElementById(id);
+
+    const isHidden = input.type === "password";
+
+    input.type = isHidden ? "text" : "password";
+
+    button.textContent = isHidden ? "HIDE" : "SHOW";
+}
+
+function showMessage(text, type) {
+
+    const message = document.getElementById("message");
+
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+document.getElementById("registerForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const phone = document.getElementById("phone").value.trim();
+
+        const password = document.getElementById("password").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        const agreement =
+            document.getElementById("agreement").checked;
+
+        if (activeTab === "phone") {
+
+            if (!/^[0-9]{7,15}$/.test(phone)) {
+
+                showMessage(
+                    " enter phone number.",
+                    "error"
+                );
+
+                return;
+            }
+        }
+
+        if (password.length < 8) {
+
+            showMessage(
+                "Password must contain at least 8 characters.",
+                "error"
+            );
+
+            return;
+        }
+
+        if (password !== confirmPassword) {
+
+            showMessage(
+                "Passwords do not match.",
+                "error"
+            );
+
+            return;
+        }
+
+        if (!agreement) {
+
+            showMessage(
+                "Please accept the user agreement.",
+                "error"
+            );
+
+            return;
+        }
+
+        this.reset();
+
+        showMessage(
+            "User validation successful! Redirecting...",
+            "success"
+        );
+
+        const button =
+            document.getElementById("registerButton");
+
+        button.disabled = true;
+        button.textContent = "PLEASE WAIT...";
+
+        setTimeout(function() {
+
+            window.location.href = "Profile.html";
+
+        }, 1000);
+
+    });
+
+</script>
+
+</body>
+</html>

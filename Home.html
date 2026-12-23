@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | Home</title>
+
+<style>
+:root {
+    --red: #ff202e;
+    --black: #090909;
+    --card: #171717;
+    --border: #303030;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--black);
+    color: white;
+    padding-bottom: 100px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: linear-gradient(135deg,#180000,#b9000d);
+    border-bottom: 1px solid var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ff6666;
+}
+
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: #ffffff20;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 18px;
+}
+
+/* BANNER */
+
+.banner {
+    padding: 30px 22px;
+    border-radius: 20px;
+    background: linear-gradient(120deg,#180000,#c90012);
+    border: 1px solid #ff3030;
+    box-shadow: 0 5px 30px #ff000025;
+}
+
+.banner small {
+    color: #ffaaaa;
+    letter-spacing: 2px;
+}
+
+.banner h1 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.banner p {
+    color: #ffdddd;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.banner button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #b9000d;
+    font-weight: bold;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #181818;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 0;
+    color: #cccccc;
+    font-size: 13px;
+}
+
+/* WALLET */
+
+.wallet {
+    padding: 24px;
+    background: linear-gradient(135deg,#202020,#101010);
+    border: 1px solid #333;
+    border-radius: 20px;
+}
+
+.wallet p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.balance {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.wallet-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.wallet-buttons button {
+    flex: 1;
+    padding: 14px 8px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+}
+
+.coins-btn {
+    background: linear-gradient(90deg,#b9000d,#ff202e);
+}
+
+.history-btn {
+    background: #303030;
+}
+
+/* SECTION */
+
+.section-title {
+    font-size: 22px;
+    margin: 30px 0 18px;
+    border-left: 4px solid var(--red);
+    padding-left: 12px;
+}
+
+/* GAME CARDS */
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.game-card {
+    min-height: 175px;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#251010,#151515);
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+    box-shadow: 0 5px 25px #ff000020;
+}
+
+.game-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.game-card p {
+    font-size: 12px;
+    color: #999;
+    line-height: 1.5;
+}
+
+.play-btn {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* HISTORY */
+
+.history-panel {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 15px;
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: #121212;
+    border-top: 1px solid #333;
+    padding: 12px 5px;
+    z-index: 100;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #888;
+    font-size: 12px;
+    background: transparent;
+    border: none;
+}
+
+.nav-item span {
+    font-size: 24px;
+}
+
+.nav-item.active {
+    color: #ff3030;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width:400px) {
+    .logo {
+        font-size: 24px;
+    }
+
+    .game-card {
+        padding: 14px;
+    }
+
+    .banner h1 {
+        font-size: 26px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+        TREADE<span>11</span>
+    </div>
+
+    <a href="Profile.html" class="profile-icon">
+        👤
+    </a>
+
+</header>
+
+<main class="container">
+
+    <!-- BANNER -->
+
+    <section class="banner">
+
+        <small>WELCOME TO TREADE11</small>
+
+        <h1>PLAY. EXPLORE. ENJOY.</h1>
+
+        <p>
+            Explore your favorite practice games
+            and enjoy the demo experience.
+        </p>
+
+        <button onclick="openGames()">
+            EXPLORE NOW
+        </button>
+
+    </section>
+
+    <!-- ANNOUNCEMENT -->
+
+    <div class="announcement">
+        📢 Welcome to TREADE11 Demo Platform!
+    </div>
+
+    <!-- WALLET -->
+
+    <section class="wallet" id="wallet">
+
+        <p>Demo Wallet Balance</p>
+
+        <div class="balance">
+            🪙 <span id="balance">1000</span>
+        </div>
+
+        <p>Virtual practice coins</p>
+
+        <div class="wallet-buttons">
+
+            <button class="coins-btn"
+                    onclick="resetCoins()">
+                Reset Coins
+            </button>
+
+            <button class="history-btn"
+                    onclick="showHistory()">
+                History
+            </button>
+
+        </div>
+
+    </section>
+
+    <div id="historyPanel"
+         class="history-panel hidden">
+
+        <strong>Demo Activity History</strong>
+
+        <div id="historyList">
+            Initial demo balance: 1000 coins
+        </div>
+
+    </div>
+
+    <!-- GAMES -->
+
+    <h2 class="section-title" id="games">
+        Popular Games
+    </h2>
+
+    <div class="games">
+
+        <div class="game-card">
+
+            <div class="game-icon">🎨</div>
+
+            <h3>Color Match</h3>
+
+            <p>Practice matching different colors.</p>
+
+            <button class="play-btn"
+                    onclick="gameInfo('Color Match')">
+                PLAY
+            </button>
+
+        </div>
+
+        <div class="game-card">
+
+            <div class="game-icon">✈️</div>
+
+            <h3>Sky Adventure</h3>
+
+            <p>Explore an arcade flying challenge.</p>
+
+            <button class="play-btn"
+                    onclick="gameInfo('Sky Adventure')">
+                PLAY
+            </button>
+
+        </div>
+
+        <div class="game-card">
+
+            <div class="game-icon">🔢</div>
+
+            <h3>Number Puzzle</h3>
+
+            <p>Test your number-solving skills.</p>
+
+            <button class="play-btn"
+                    onclick="gameInfo('Number Puzzle')">
+                PLAY
+            </button>
+
+        </div>
+
+        <div class="game-card">
+
+            <div class="game-icon">🎮</div>
+
+            <h3>Arcade Zone</h3>
+
+            <p>Explore fun practice challenges.</p>
+
+            <button class="play-btn"
+                    onclick="gameInfo('Arcade Zone')">
+                PLAY
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+
+        <p>TREADE11 © 2026</p>
+
+        <p>Demo platform • Virtual coins only</p>
+
+        <p>No real money or cash withdrawals.</p>
+
+    </footer>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <a href="Home.html" class="nav-item active">
+        <span>🏠</span>
+        Home
+    </a>
+
+    <button class="nav-item" onclick="openGames()">
+        <span>🎮</span>
+        Games
+    </button>
+
+    <button class="nav-item" onclick="openWallet()">
+        <span>💳</span>
+        Wallet
+    </button>
+
+    <button class="nav-item" onclick="showHistory()">
+        <span>📋</span>
+        History
+    </button>
+
+    <a href="Profile.html" class="nav-item">
+        <span>👤</span>
+        Profile
+    </a>
+
+</nav>
+
+<script>
+
+function openGames() {
+
+    document.getElementById("games")
+        .scrollIntoView({behavior: "smooth"});
+
+}
+
+function openWallet() {
+
+    document.getElementById("wallet")
+        .scrollIntoView({behavior: "smooth"});
+
+}
+
+function resetCoins() {
+
+    document.getElementById("balance")
+        .textContent = "1000";
+
+    const entry = document.createElement("div");
+
+    entry.textContent = "Demo balance reset to 1000 coins.";
+
+    document.getElementById("historyList")
+        .appendChild(entry);
+
+    alert("Demo coins reset successfully!");
+
+}
+
+function showHistory() {
+
+    const panel = document.getElementById("historyPanel");
+
+    panel.classList.toggle("hidden");
+
+    if (!panel.classList.contains("hidden")) {
+
+        panel.scrollIntoView({behavior: "smooth"});
+
+    }
+
+}
+
+function gameInfo(name) {
+
+    alert(name + " — Game page coming soon!");
+
+}
+
+</script>
+
+</body>
+</html>

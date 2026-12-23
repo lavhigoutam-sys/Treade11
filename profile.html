@@ -1,0 +1,1345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREADE11 | Account</title>
+
+<style>
+
+:root {
+    --red: #ff2035;
+    --bg: #090909;
+    --card: #191919;
+    --muted: #999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    padding-bottom: 120px;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, a {
+    color: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* PROFILE HEADER */
+
+.profile-header {
+    background: linear-gradient(135deg,#80000c,#ff2035);
+    padding: 35px 20px 100px;
+    border-radius: 0 0 35px 35px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    border: 3px solid #ffffff80;
+    background: #252525;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-info h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.level {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 8px;
+    background: #333;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+
+.uid {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff25;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.last-login {
+    font-size: 12px;
+    margin-top: 12px;
+    color: #eee;
+}
+
+/* WALLET */
+
+.wallet {
+    position: relative;
+    background: var(--card);
+    border: 1px solid #333;
+    border-radius: 18px;
+    margin: -65px 15px 22px;
+    padding: 20px;
+}
+
+.wallet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wallet-top p {
+    color: #aaa;
+    font-size: 15px;
+}
+
+.balance {
+    font-size: 28px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.wallet-btn {
+    background: linear-gradient(135deg,#b90018,#ff2035);
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.wallet-menu {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    border-top: 1px solid #333;
+    margin-top: 22px;
+    padding-top: 22px;
+}
+
+.wallet-item {
+    background: transparent;
+    text-align: center;
+    font-size: 12px;
+}
+
+.wallet-item span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+/* HISTORY CARDS */
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin: 20px 15px;
+}
+
+.history-card {
+    background: var(--card);
+    border: 1px solid #303030;
+    border-radius: 13px;
+    padding: 20px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.history-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 24px;
+}
+
+.blue {
+    background: linear-gradient(135deg,#0055c8,#4baeff);
+}
+
+.green {
+    background: linear-gradient(135deg,#00805c,#32df9d);
+}
+
+.red {
+    background: linear-gradient(135deg,#a50010,#ff6262);
+}
+
+.orange {
+    background: linear-gradient(135deg,#a34b00,#ffb04a);
+}
+
+.history-card h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.history-card p {
+    font-size: 12px;
+    color: #999;
+}
+
+/* ACCOUNT MENU */
+
+.menu {
+    margin: 25px 15px;
+    background: var(--card);
+    border: 1px solid #303030;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 15px;
+    background: transparent;
+    border-bottom: 1px solid #303030;
+    text-align: left;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background: #252525;
+}
+
+.menu-icon {
+    font-size: 27px;
+    width: 35px;
+    text-align: center;
+}
+
+.menu-title {
+    flex: 1;
+    font-size: 15px;
+}
+
+.menu-value {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.arrow {
+    font-size: 23px;
+    color: #999;
+}
+
+/* SERVICE CENTER */
+
+.service-center {
+    margin: 25px 15px;
+    padding: 22px 15px;
+    background: var(--card);
+    border: 1px solid #303030;
+    border-radius: 16px;
+}
+
+.service-center h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px 10px;
+}
+
+.service-item {
+    background: transparent;
+    text-align: center;
+}
+
+.service-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.service-item p {
+    font-size: 12px;
+    color: #bbb;
+}
+
+/* LOGOUT */
+
+.logout {
+    display: block;
+    width: calc(100% - 30px);
+    margin: 35px 15px;
+    padding: 15px;
+    border: 1px solid var(--red);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--red);
+    font-size: 18px;
+}
+
+.logout:hover {
+    background: #ff203515;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #141414;
+    border-top: 1px solid #333;
+    z-index: 100;
+    box-shadow: 0 -5px 25px #0008;
+}
+
+.nav-inner {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    padding: 12px 5px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+    flex: 1;
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.nav-item.active {
+    color: var(--red);
+}
+
+.center-icon {
+    width: 58px;
+    height: 58px;
+    display: grid !important;
+    place-items: center;
+    margin: -30px auto 5px !important;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#ff7020,#e50914);
+    border: 3px solid #ffbd45;
+    color: white;
+}
+
+/* POPUP */
+
+dialog {
+    width: calc(100% - 36px);
+    max-width: 420px;
+    max-height: 85vh;
+    overflow: auto;
+    margin: auto;
+    background: #191919;
+    color: white;
+    border: 1px solid var(--red);
+    border-radius: 18px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+dialog h2 {
+    color: var(--red);
+    margin-bottom: 20px;
+}
+
+dialog p {
+    font-size: 14px;
+    color: #bbb;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.dialog-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border-radius: 10px;
+    background: linear-gradient(90deg,#a50010,#ff2035);
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: #333;
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    color: #bbb;
+    margin-top: 15px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: #292929;
+    border: 1px solid #444;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--red);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #252525;
+    border: 1px solid var(--red);
+    padding: 14px 20px;
+    border-radius: 12px;
+    z-index: 500;
+    max-width: 90%;
+    text-align: center;
+    font-size: 13px;
+}
+
+.toast[hidden] {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+    padding: 10px 15px 30px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:400px) {
+
+    .avatar {
+        width: 75px;
+        height: 75px;
+    }
+
+    .profile-info h2 {
+        font-size: 18px;
+    }
+
+    .history-card {
+        padding: 15px 8px;
+        gap: 8px;
+    }
+
+    .history-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+
+    .history-card h3 {
+        font-size: 13px;
+    }
+
+    .history-card p {
+        font-size: 10px;
+    }
+
+    .balance {
+        font-size: 24px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- PROFILE HEADER -->
+
+    <section class="profile-header">
+
+        <div class="profile">
+
+            <img class="avatar"
+                 id="avatar"
+                 src="images/profile.png"
+                 alt="Profile photo"
+                 onerror="this.onerror=null;this.src=defaultAvatar">
+
+            <div class="profile-info">
+
+                <h2>
+    <span id="username">PLAYER</span>
+
+    <button type="button"
+            onclick="openSettings()"
+            aria-label="Edit username"
+            style="
+                background: #ffffff20;
+                border: 1px solid #ffffff50;
+                border-radius: 6px;
+                padding: 5px 8px;
+                font-size: 14px;
+                color: white;
+                cursor: pointer;
+            ">
+        ✏️
+    </button>
+
+    <span class="level">LV.1</span>
+</h2>
+
+                <button class="uid"
+                        onclick="copyUID()">
+
+                    UID |
+                    <span id="uid">Loading...</span>
+                    ▣
+
+                </button>
+
+                <p class="last-login">
+                    Last visit:
+                    <span id="lastLogin"></span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WALLET -->
+
+    <section class="wallet">
+
+        <div class="wallet-top">
+
+            <div>
+                <p>Virtual Balance</p>
+
+                <div class="balance" id="balance">
+                    28.12₹
+                </div>
+            </div>
+
+            <a href="wallet.html#wallet"
+               class="wallet-btn">
+
+                Enter Wallet
+
+            </a>
+
+        </div>
+
+        <div class="wallet-menu">
+
+            <a class="wallet-item"
+               href="index.html#wallet">
+
+                <span>👛</span>
+                 ARWallet
+
+            </a>
+<a href="deposit.html" class="menu-item">
+    <div class="menu-icon orange">👛</div>
+    Deposit
+</a>
+
+            </button>
+             <a href="withdraw.html" class="menu-item">
+                    <div class="menu-icon blue">💳</div>
+                 Withdrawl
+             </a>
+
+            </a>
+
+          <a href="vip.html" class="wallet-item">
+    <span>👑</span>
+    VIP
+</a>s
+        </div>
+
+    </section>
+
+    <!-- HISTORY CARDS -->
+
+    <section class="history-grid">
+
+        <button class="history-card"
+                onclick="showInfo('Game History',
+                'No completed games recorded.')">
+
+            <div class="history-icon blue">🎮</div>
+
+            <div>
+                <h3>Game History</h3>
+                <p>My game history</p>
+            </div>
+
+        </button>
+
+        <a class="history-card"
+           href="activity.html#history">
+
+            <div class="history-icon green">📋</div>
+
+            <div>
+                <h3>Activity</h3>
+                <p>My activity history</p>
+            </div>
+
+        </a>
+
+        <button class="history-card"
+                onclick="showInfo('Points History',
+                'Practice wallet points have no monetary value.')">
+
+            <div class="history-icon red">💎</div>
+
+            <div>
+                <h3>Points</h3>
+                <p>My points history</p>
+            </div>
+
+        </button>
+
+        <a class="history-card"
+           href="activity.html#attendance">
+
+            <div class="history-icon orange">📅</div>
+
+            <div>
+                <h3>Attendance</h3>
+                <p>Daily check-in history</p>
+            </div>
+
+        </a>
+
+    </section>
+
+    <!-- ACCOUNT MENU -->
+
+    <section class="menu">
+
+        <button class="menu-item"
+                onclick="showInfo('Notifications',
+                'No new notifications.')">
+
+            <span class="menu-icon">✉️</span>
+            <span class="menu-title">Notification</span>
+            <span class="arrow">›</span>
+
+        </button>
+
+        <a class="menu-item"
+           href="activity.html">
+
+            <span class="menu-icon">🎁</span>
+            <span class="menu-title">Gifts</span>
+            <span class="arrow">›</span>
+
+        </a>
+
+        <button class="menu-item"
+                onclick="showInfo('Collectibles',
+                'No virtual collectibles available.')">
+
+            <span class="menu-icon">🎟️</span>
+            <span class="menu-title">My Collectibles</span>
+            <span class="arrow">›</span>
+
+        </button>
+
+        <button class="menu-item"
+                onclick="showInfo('Game Statistics',
+                'Games played: 0. Completed games: 0.')">
+
+            <span class="menu-icon">📊</span>
+            <span class="menu-title">Game Statistics</span>
+            <span class="arrow">›</span>
+
+        </button>
+
+        <button class="menu-item"
+                onclick="openDialog('languageDialog')">
+
+            <span class="menu-icon">🌐</span>
+            <span class="menu-title">Language Preference</span>
+            <span class="menu-value" id="languageText">
+                English
+            </span>
+            <span class="arrow">›</span>
+
+        </button>
+
+    </section>
+
+    <!-- SERVICE CENTER -->
+
+    <section class="service-center">
+
+        <h2>Service Center</h2>
+
+        <div class="service-grid">
+
+            <button class="service-item"
+                    onclick="openSettings()">
+
+                <div class="service-icon">⚙️</div>
+                <p>Settings</p>
+
+            </button>
+
+            <button class="service-item"
+                    onclick="openDialog('feedbackDialog')">
+
+                <div class="service-icon">📝</div>
+                <p>Feedback</p>
+
+            </button>
+
+            <button class="service-item"
+                    onclick="showInfo('Announcement',
+                    'Welcome to TREADE11.')">
+
+                <div class="service-icon">📢</div>
+                <p>Announcement</p>
+
+            </button>
+
+            <button class="service-item"
+                    onclick="showInfo('Customer Service',
+                    'Customer support is not connected yet.')">
+
+                <div class="service-icon">🎧</div>
+                <p>Customer Service</p>
+
+            </button>
+
+            <button class="service-item"
+                    onclick="showInfo('Beginner Guide',
+                    'Open Home to browse game previews. Visit Activity to check your attendance.')">
+
+                <div class="service-icon">📖</div>
+                <p>Beginner's Guide</p>
+
+            </button>
+
+            <button class="service-item"
+                    onclick="showInfo('About Us',
+                    'TREADE11 is an arcade entertainment website prototype.')">
+
+                <div class="service-icon">📦</div>
+                <p>About Us</p>
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- LOGOUT -->
+
+    <button class="logout"
+            onclick="openDialog('logoutDialog')">
+
+        ⏻ &nbsp; Log out
+
+    </button>
+
+    <footer>
+        <h2 style="color:#ff2035">TREADE11</h2>
+        <p>Virtual points have no monetary value.</p>
+        <p>Version 1.0.0</p>
+        <p>© 2026 TREADE11</p>
+    </footer>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <div class="nav-inner">
+
+        <a href="index.html" class="nav-item">
+            <span>🏠</span>
+            Home
+        </a>
+
+        <a href="activity.html" class="nav-item">
+            <span>📋</span>
+            Activity
+        </a>
+
+        <a href="index.html#games" class="nav-item">
+            <span class="center-icon">🎮</span>
+            Games
+        </a>
+
+        <a href="promotion.html" class="nav-item">
+            <span>👥</span>
+            Promotion
+        </a>
+
+        <a href="Profile.html"
+           class="nav-item active">
+
+            <span>👤</span>
+            Account
+
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- INFORMATION POPUP -->
+
+<dialog id="infoDialog">
+
+    <h2 id="infoTitle"></h2>
+
+    <p id="infoMessage"></p>
+
+    <button class="dialog-btn"
+            onclick="closeDialog('infoDialog')">
+
+        CLOSE
+
+    </button>
+
+</dialog>
+
+<!-- SETTINGS POPUP -->
+
+<dialog id="settingsDialog">
+
+    <h2>Profile Settings</h2>
+
+    <label class="form-label" for="nameInput">
+        Username
+    </label>
+
+    <input class="form-input"
+           type="text"
+           id="nameInput"
+           maxlength="30"
+           placeholder="Enter username">
+
+    <label class="form-label" for="photoInput">
+        Profile Photo
+    </label>
+
+    <input class="form-input"
+           type="file"
+           id="photoInput"
+           accept="image/png,image/jpeg,image/webp">
+
+    <button class="dialog-btn"
+            onclick="saveProfile()">
+
+        SAVE PROFILE
+
+    </button>
+
+    <button class="dialog-btn cancel-btn"
+            onclick="closeDialog('settingsDialog')">
+
+        CANCEL
+
+    </button>
+
+</dialog>
+
+<!-- LANGUAGE POPUP -->
+
+<dialog id="languageDialog">
+
+    <h2>Language Preference</h2>
+
+    <select class="form-input" id="languageSelect"
+            aria-label="Preferred language">
+
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+
+    </select>
+
+    <button class="dialog-btn"
+            onclick="saveLanguage()">
+
+        SAVE
+
+    </button>
+
+    <button class="dialog-btn cancel-btn"
+            onclick="closeDialog('languageDialog')">
+
+        CANCEL
+
+    </button>
+
+</dialog>
+
+<!-- FEEDBACK POPUP -->
+
+<dialog id="feedbackDialog">
+
+    <h2>Feedback</h2>
+
+    <textarea class="form-input"
+              id="feedbackInput"
+              maxlength="500"
+              placeholder="Write your feedback..."></textarea>
+
+    <button class="dialog-btn"
+            onclick="saveFeedback()">
+
+        SAVE LOCALLY
+
+    </button>
+
+    <button class="dialog-btn cancel-btn"
+            onclick="closeDialog('feedbackDialog')">
+
+        CANCEL
+
+    </button>
+
+</dialog>
+
+<!-- LOGOUT CONFIRMATION -->
+
+<dialog id="logoutDialog">
+
+    <h2>Log out</h2>
+
+    <p>Are you sure you want to return to the login page?</p>
+
+    <button class="dialog-btn"
+            onclick="logout()">
+
+        CONFIRM
+
+    </button>
+
+    <button class="dialog-btn cancel-btn"
+            onclick="closeDialog('logoutDialog')">
+
+        CANCEL
+
+    </button>
+
+</dialog>
+
+<div class="toast" id="toast"
+     role="status" hidden></div>
+
+<script>
+
+/* DEFAULT AVATAR */
+
+const defaultAvatar =
+    "data:image/svg+xml," +
+    encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="120" height="120">
+        <rect width="120" height="120" fill="#292929"/>
+        <circle cx="60" cy="42" r="23" fill="#aaa"/>
+        <ellipse cx="60" cy="110"
+                 rx="43" ry="40" fill="#aaa"/>
+    </svg>`);
+
+/* STORAGE */
+
+function getData(key,fallback) {
+
+    try {
+        return localStorage.getItem(key) ?? fallback;
+    } catch(error) {
+        return fallback;
+    }
+}
+
+function setData(key,value) {
+
+    try {
+        localStorage.setItem(key,value);
+        return true;
+    } catch(error) {
+        return false;
+    }
+}
+
+/* GENERATE LOCAL UID */
+
+function generateUID() {
+
+    const number = new Uint32Array(1);
+
+    crypto.getRandomValues(number);
+
+    return String(
+        10000000 + number[0] % 90000000
+    );
+}
+
+let uid = getData("treade11UID","");
+
+if(!uid) {
+
+    uid = generateUID();
+
+    setData("treade11UID",uid);
+}
+
+/* LOAD PROFILE */
+
+let username = getData(
+    "treade11Username","PLAYER"
+);
+
+let photo = getData(
+    "treade11Photo",""
+);
+
+let language = getData(
+    "treade11Language","English"
+);
+
+const previousVisit = getData(
+    "treade11LastVisit","First visit"
+);
+
+setData(
+    "treade11LastVisit",
+    new Date().toLocaleString()
+);
+
+document.getElementById("uid")
+    .textContent = uid;
+
+document.getElementById("lastLogin")
+    .textContent = previousVisit;
+
+function renderProfile() {
+
+    document.getElementById("username")
+        .textContent = username;
+
+    document.getElementById("languageText")
+        .textContent = language;
+
+    document.getElementById("languageSelect")
+        .value = language;
+
+    const avatar = document.getElementById("avatar");
+
+    avatar.onerror = function() {
+        avatar.onerror = null;
+        avatar.src = defaultAvatar;
+    };
+
+    avatar.src = photo || "images/profile.png";
+}
+
+renderProfile();
+
+/* COPY UID */
+
+async function copyUID() {
+
+    try {
+
+        await navigator.clipboard.writeText(uid);
+
+        showToast("UID copied successfully!");
+
+    } catch(error) {
+
+        showInfo("Your UID",uid);
+    }
+}
+
+/* DIALOG FUNCTIONS */
+
+function openDialog(id) {
+
+    const dialog = document.getElementById(id);
+
+    if(!dialog.open) {
+        dialog.showModal();
+    }
+}
+
+function closeDialog(id) {
+
+    const dialog = document.getElementById(id);
+
+    if(dialog.open) {
+        dialog.close();
+    }
+}
+
+function showInfo(title,message) {
+
+    document.getElementById("infoTitle")
+        .textContent = title;
+
+    document.getElementById("infoMessage")
+        .textContent = message;
+
+    openDialog("infoDialog");
+}
+
+/* SETTINGS */
+
+function openSettings() {
+
+    document.getElementById("nameInput")
+        .value = username;
+
+    document.getElementById("photoInput")
+        .value = "";
+
+    openDialog("settingsDialog");
+}
+
+/* SAVE PROFILE */
+
+async function saveProfile() {
+
+    const name = document.getElementById("nameInput")
+        .value.trim();
+
+    const file = document.getElementById("photoInput")
+        .files[0];
+
+    if(!name) {
+
+        alert("Please enter your username.");
+
+        return;
+    }
+
+    if(file) {
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if(!allowedTypes.includes(file.type)) {
+
+            alert("Please select a valid image.");
+
+            return;
+        }
+
+        if(file.size > 1024 * 1024) {
+
+            alert("Image must be smaller than 1 MB.");
+
+            return;
+        }
+
+        try {
+
+            const newPhoto = await new Promise(
+                (resolve,reject) => {
+
+                    const reader = new FileReader();
+
+                    reader.onload = () =>
+                        resolve(reader.result);
+
+                    reader.onerror = reject;
+
+                    reader.readAsDataURL(file);
+                }
+            );
+
+            if(!setData("treade11Photo",newPhoto)) {
+
+                alert("Unable to save profile photo.");
+
+                return;
+            }
+
+            photo = newPhoto;
+
+        } catch(error) {
+
+            alert("Unable to read image.");
+
+            return;
+        }
+    }
+
+    if(!setData("treade11Username",name)) {
+
+        alert("Browser storage is unavailable.");
+
+        return;
+    }
+
+    username = name;
+
+    renderProfile();
+
+    closeDialog("settingsDialog");
+
+    showToast("Profile updated successfully!");
+}
+
+/* LANGUAGE */
+
+function saveLanguage() {
+
+    const selected =
+        document.getElementById("languageSelect").value;
+
+    if(!setData("treade11Language",selected)) {
+
+        alert("Unable to save preference.");
+
+        return;
+    }
+
+    language = selected;
+
+    renderProfile();
+
+    closeDialog("languageDialog");
+
+    showToast("Language preference saved.");
+}
+
+/* FEEDBACK */
+
+function saveFeedback() {
+
+    const message =
+        document.getElementById("feedbackInput")
+        .value.trim();
+
+    if(!message) {
+
+        alert("Please write your feedback.");
+
+        return;
+    }
+
+    if(!setData("treade11Feedback",message)) {
+
+        alert("Unable to save feedback.");
+
+        return;
+    }
+
+    document.getElementById("feedbackInput")
+        .value = "";
+
+    closeDialog("feedbackDialog");
+
+    showToast("Feedback saved locally, not sent.");
+}
+
+/* LOGOUT */
+
+function logout() {
+
+    window.location.href = "login.html";
+}
+
+/* TOAST */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    clearTimeout(toastTimer);
+
+    toast.textContent = message;
+
+    toast.hidden = false;
+
+    toastTimer = setTimeout(() => {
+
+        toast.hidden = true;
+
+    },2500);
+}
+
+</script>
+
+</body>
+</html>
