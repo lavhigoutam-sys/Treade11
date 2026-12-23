@@ -4,7 +4,7 @@ const cors = require("cors");
 const db = require("./db");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
@@ -35,12 +35,13 @@ app.get("/test-db", async (req, res) => {
     }
 });
 
-// Start Server
-app.listen(PORT, "127.0.0.1", () => {
+// Start Server - Render Compatible
+app.listen(PORT, "0.0.0.0", () => {
     console.log("==============================");
     console.log("TREADE11 Backend Started");
-    console.log("Server: http://127.0.0.1:5000");
+    console.log(`Server running on port ${PORT}`);
     console.log("==============================");
 }).on("error", (error) => {
     console.error("Server Error:", error.message);
 });
+
